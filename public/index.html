@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Lists We Leave</title>
+  </head>
+  <body>
+    <main>
+      <h1>The Lists We Leave</h1>
+      <p id="message" aria-live="polite">Loading message…</p>
+    </main>
+    <script>
+      fetch("/api/hello")
+        .then((response) => {
+          if (!response.ok) throw new Error("The server request failed.");
+          return response.json();
+        })
+        .then(({ message }) => {
+          document.querySelector("#message").textContent = message;
+        })
+        .catch(() => {
+          document.querySelector("#message").textContent = "Could not load the message.";
+        });
+    </script>
+  </body>
+</html>
