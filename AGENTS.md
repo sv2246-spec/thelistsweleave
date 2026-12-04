@@ -12,7 +12,7 @@ written in the code.
 - All SQL queries are parameterized.
 - Passwords are hashed with bcrypt. Sessions are stored in the database, not in server memory.
   
-# Website Proposal
+# Web application Description
 
 **Application name and a one-sentence description :** thelistsweleave
 
@@ -20,27 +20,38 @@ written in the code.
 
 **Group members:** Individual 
 
-**Intended users, and what they use currently:** Anyone, google keep, notes apps, sticky notes
+**Intended users, and what they use currently:** Anyone who currently uses google keep, notes apps, or sticky notes to jot down their lists. 
 
-  This application is intended for any person with access to a computer or a phone, and who wants to submit a piece of themselves. Especially those people whose lives are organized through a collection of lists. 
+This application is intended for any person with access to a computer or a phone, and who wants to submit a piece of themselves. Especially those people whose lives are organized through a collection of lists. 
+
+**Application Description**
+Pages: "Home page" with web app title and link to "Archive" page, and clickable notepad; "Scribble" which opens when notepad is clicked and houses customizable notes styles, fonts, colors, and a text input feature; "Explore" which houses notes submitted by users.
+
+**Design:** Scrapbook style using provided images in media folder, home page background color (#fc4c00), accent colors (#DAE600, #33FF00, #E60067, #CC00FF). Image backgrounds will need to be removed, and each image will be a clickable feature. 
+
+**Interactive features:**
+Clicking on notepad: Opens "Scribble" Page 
+Scribble Page: Contains a notepad and pencil. Next to the notepad the page hosts a "Choose style" and "Choose color" button. When "choose style" is clicked, users click through 5 notepad styles (sticky note, notepad, crumpled page, notebook page, paper napkin). When "choose color" is clicked, users cycle through 3 writing utensils (pencil, pen, and marker). Pencil corresponds to black text, pen corresponds to blue text, and marker corresponds to red text). Pencil uses Patrick Hand Google font. Pen uses Atkinson Hyperlegible google font. Marker uses Permanent Marker google font. 
+
+The notepad has an editable section "title", and below an editable section "Leave your list here". 
+
+The "Explore" page populates submitted notes keeping the selected user styles in a grid format with 3 columns. 
+
+Submitted notes are stored in the web application database. Selected note style and color are kept. 
 
 **User Flow:**
-  Step 1: Choose list style (prompt or no prompt)
-  Step 2: Choose note style and color 
+  Step 1: Choose note style and text color by clicking 
   Step 3: Type in your list (users can choose to add a title, or leave that section blank)
   Step 4: Submit to the database
   Step 5: Explore the database
   
 **Server routes:**
-  When “prompt” option is chosen, the server sends a request to a built in database of prompts, and pushes one out to the user 
+When "Choose style" is selected, the user prompts the server to push out one of the 5 stored styles out to the user. When "choose color" is selected, the server pushes out the writing utensil style. The utensil style, color, and font are linked together. 
   
 **Minimum version:**
-  Deployed Vercel web application on a public URL with an interactive interface built on HTMP, CSS, and JavaScript alongside a server. 
+Deployed Vercel web application on a public URL with an interactive interface built on HTMP, CSS, and JavaScript alongside a server. 
 
 **Additional features, in priority order:**
-  User profile to store their lists 
   UTF-8 encoding to store different alphabets in text boxes
-
-**Advanced features: Database**
   
 Main technical risk and fallback plan: An issue that could happen with this website is the potential attraction of spam or harmful content due to the open submission form of the website. Should store an encrypted backup in a separate location in case the website goes down in order to not lose data. 
