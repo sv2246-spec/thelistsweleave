@@ -8,7 +8,10 @@ written in the code.
 - The .env file and the node_modules folder are never committed.
 - Each task ends with a commit and a push.
 - Never use git reset or force push.
-
+- The database connection string is read from process.env.DATABASE_URL.
+- All SQL queries are parameterized.
+- Passwords are hashed with bcrypt. Sessions are stored in the database, not in server memory.
+  
 # Website Proposal
 
 **Application name and a one-sentence description :** thelistsweleave
