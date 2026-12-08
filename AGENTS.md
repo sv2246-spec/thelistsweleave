@@ -44,6 +44,11 @@ Submitted notes are stored in the web application database. Selected note style 
   Step 3: Type in your list (users can choose to add a title, or leave that section blank)
   Step 4: Submit to the database
   Step 5: Explore the database
+
+**Notes on Text** 
+  Text box should fit the shape of the note image 
+  Text size should shrink to fit within the box 
+  150 word limit per note, insert word counter into the text boxes
   
 **Server routes:**
 When "Choose style" is selected, the user prompts the server to push out one of the 5 stored styles out to the user. When "choose color" is selected, the server pushes out the writing utensil style. The utensil style, color, and font are linked together. 
