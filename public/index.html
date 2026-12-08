@@ -3,25 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>The Lists We Leave</title>
+    <meta name="description" content="A quiet archive of the lists people leave behind.">
+    <title>thelistsweleave</title>
+    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <main>
-      <h1>thelistsweleave</h1>
-      <p id="message" aria-live="polite">Loading message…</p>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="thelistsweleave home">THELISTSWELLEAVE.</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/archive.html">ARCHIVE.</a>
+        <a href="/contribute.html">CONTRIBUTE.</a>
+      </nav>
+    </header>
+    <main class="home-main">
+      <h1 class="visually-hidden">thelistsweleave</h1>
+      <a class="home-notepad" href="/contribute.html" aria-label="Click here to leave a list">
+        <img class="home-paper" src="/media/notepad.png" alt="A lined notepad ready for a list">
+        <span class="home-callout">CLICK HERE</span>
+        <img class="home-cursor" src="/media/click%20here.png" alt="">
+      </a>
+      <img class="home-pencil" src="/media/pencil.png" alt="A yellow pencil">
     </main>
-    <script>
-      fetch("/api/hello")
-        .then((response) => {
-          if (!response.ok) throw new Error("The server request failed.");
-          return response.json();
-        })
-        .then(({ message }) => {
-          document.querySelector("#message").textContent = message;
-        })
-        .catch(() => {
-          document.querySelector("#message").textContent = "Could not load the message.";
-        });
-    </script>
   </body>
 </html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Choose a page and writing tool, then leave your list.">
+    <title>Contribute · thelistsweleave</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="thelistsweleave home">THELISTSWELLEAVE.</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/archive.html">ARCHIVE.</a>
+        <a class="current" href="/contribute.html" aria-current="page">CONTRIBUTE.</a>
+      </nav>
+    </header>
+    <main class="contribute-main">
+      <section class="editor-controls" aria-label="Note options and submission">
+        <button class="outline-button" type="button">CHOOSE STYLE <span class="button-cursor" aria-hidden="true">☞</span></button>
+        <button class="outline-button" type="button">CHOOSE COLOR <span class="button-cursor" aria-hidden="true">☞</span></button>
+        <button class="outline-button submit-button" type="button">LEAVE THIS LIST</button>
+      </section>
+      <section class="note-stage" aria-label="Your note">
+        <div class="note-preview">
+          <img class="note-paper" src="/media/notepad.png" alt="Selected lined notepad paper">
+          <div class="note-fields">
+            <label class="visually-hidden" for="list-title">Title (optional)</label>
+            <input id="list-title" name="title" class="note-title" type="text" placeholder="[TITLE]" maxlength="80">
+            <label class="visually-hidden" for="list-body">Your list</label>
+            <textarea id="list-body" name="body" class="note-body" placeholder="[Your list goes here. What would it say about you if someone found it left alone on a table, and picked it up? Maybe it's a list of unrelated things that mean everything. Maybe it's outlandish, the beginnings of a pivoting idea, or an ordinary slice of life. Either way, put it here.]" maxlength="1200"></textarea>
+          </div>
+        </div>
+        <img class="note-tool" src="/media/pen.png" alt="Selected blue pen">
+      </section>
+    </main>
+  </body>
+</html>
