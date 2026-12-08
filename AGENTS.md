@@ -25,13 +25,13 @@ written in the code.
 This application is intended for any person with access to a computer or a phone, and who wants to submit a piece of themselves. Especially those people whose lives are organized through a collection of lists. 
 
 **Application Description**
-Pages: "Home page" with web app title and link to "Archive" page, and clickable notepad; "Scribble" which opens when notepad is clicked and houses customizable notes styles, fonts, colors, and a text input feature; "Explore" which houses notes submitted by users.
+Pages: "Home page" with web app title and link to "Archive" page, and clickable notepad; "CONTRIBUTE" which opens when notepad is clicked and houses customizable notes styles, fonts, colors, and a text input feature; "Explore" which houses notes submitted by users.
 
-**Design:** Scrapbook style using provided images in media folder, home page background color (#fc4c00), accent colors (#DAE600, #33FF00, #E60067, #CC00FF). Image backgrounds will need to be removed, and each image will be a clickable feature. 
+**Design:** Scrapbook style using provided images in media folder, home page background color (#FFFFFF) with black text and box outlines. 
 
 **Interactive features:**
 Clicking on notepad: Opens "Scribble" Page 
-Scribble Page: Contains a notepad and pencil. Next to the notepad the page hosts a "Choose style" and "Choose color" button. When "choose style" is clicked, users click through 5 notepad styles (sticky note, notepad, crumpled page, notebook page, paper napkin). When "choose color" is clicked, users cycle through 3 writing utensils (pencil, pen, and marker). Pencil corresponds to black text, pen corresponds to blue text, and marker corresponds to red text). Pencil uses Patrick Hand Google font. Pen uses Atkinson Hyperlegible google font. Marker uses Permanent Marker google font. 
+Contribute Page: Contains a notepad and pencil. Next to the notepad the page hosts a "Choose style" and "Choose color" button. When "choose style" is clicked, users click through 5 notepad styles (sticky note, notepad, crumpled page, notebook page, paper napkin). When "choose color" is clicked, users cycle through 3 writing utensils (pencil, pen, and marker). Pencil corresponds to black text, pen corresponds to blue text, and marker corresponds to red text). Pencil uses Patrick Hand Google font. Pen uses Atkinson Hyperlegible google font. Marker uses Permanent Marker google font. 
 
 The notepad has an editable section "title", and below an editable section "Leave your list here". 
 
@@ -40,7 +40,7 @@ The "Explore" page populates submitted notes keeping the selected user styles in
 Submitted notes are stored in the web application database. Selected note style and color are kept. 
 
 **User Flow:**
-  Step 1: Choose note style and text color by clicking 
+  Step 1: Choose note style and text color by clicking the buttons
   Step 3: Type in your list (users can choose to add a title, or leave that section blank)
   Step 4: Submit to the database
   Step 5: Explore the database
