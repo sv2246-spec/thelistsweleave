@@ -27,7 +27,7 @@ This application is intended for any person with access to a computer or a phone
 **Application Description**
 Pages: "Home page" with web app title and link to "Archive" page, and clickable notepad; "CONTRIBUTE" which opens when notepad is clicked and houses customizable notes styles, fonts, colors, and a text input feature; "Explore" which houses notes submitted by users.
 
-**Design:** Scrapbook style using provided images in media folder, home page background color (#FFFFFF) with black text and box outlines. 
+**Design:** Scrapbook style using provided images in media folder, home page background color (#FFFFFF) with black text and box outlines. Heading, section and placeholder text font (Dotcom font). 
 
 **Interactive features:**
 Clicking on notepad: Opens "Scribble" Page 
