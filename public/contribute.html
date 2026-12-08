@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Choose a page and writing tool, then leave your list.">
-    <title>Contribute · thelistsweleave</title>
+    <title>Contribute &middot; thelistsweleave</title>
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
@@ -17,22 +17,25 @@
     </header>
     <main class="contribute-main">
       <section class="editor-controls" aria-label="Note options and submission">
-        <button class="outline-button" type="button">CHOOSE STYLE <span class="button-cursor" aria-hidden="true">☞</span></button>
-        <button class="outline-button" type="button">CHOOSE COLOR <span class="button-cursor" aria-hidden="true">☞</span></button>
-        <button class="outline-button submit-button" type="button">LEAVE THIS LIST</button>
+        <button class="outline-button" id="choose-style" type="button" aria-label="Choose note style; current style is Notepad.">CHOOSE STYLE &middot; NOTEPAD <span class="button-cursor" aria-hidden="true">&#9758;</span></button>
+        <button class="outline-button" id="choose-color" type="button" aria-label="Choose writing utensil; current utensil is Pen.">CHOOSE COLOR &middot; PEN <span class="button-cursor" aria-hidden="true">&#9758;</span></button>
+        <button class="outline-button submit-button" id="submit-list" type="button">LEAVE THIS LIST</button>
+        <p class="editor-status" id="editor-status" role="status" aria-live="polite"></p>
       </section>
       <section class="note-stage" aria-label="Your note">
-        <div class="note-preview">
+        <div class="note-preview" id="note-preview" data-style="notepad" data-tool="pen">
           <img class="note-paper" src="/media/notepad.png" alt="Selected lined notepad paper">
           <div class="note-fields">
             <label class="visually-hidden" for="list-title">Title (optional)</label>
             <input id="list-title" name="title" class="note-title" type="text" placeholder="[TITLE]" maxlength="80">
             <label class="visually-hidden" for="list-body">Your list</label>
-            <textarea id="list-body" name="body" class="note-body" placeholder="[Your list goes here. What would it say about you if someone found it left alone on a table, and picked it up? Maybe it's a list of unrelated things that mean everything. Maybe it's outlandish, the beginnings of a pivoting idea, or an ordinary slice of life. Either way, put it here.]" maxlength="1200"></textarea>
+            <textarea id="list-body" name="body" class="note-body" placeholder="[Your list goes here. What would it say about you if someone found it left alone on a table, and picked it up? Maybe it's a list of unrelated things that mean everything. Maybe it's outlandish, the beginnings of a pivoting idea, or an ordinary slice of life. Either way, put it here.]" maxlength="3000" aria-describedby="word-count"></textarea>
           </div>
         </div>
         <img class="note-tool" src="/media/pen.png" alt="Selected blue pen">
       </section>
+      <p class="word-counter" id="word-count" aria-live="polite">0 / 150 words</p>
     </main>
+    <script src="/contribute.js" defer></script>
   </body>
 </html>
