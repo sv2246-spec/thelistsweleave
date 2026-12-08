@@ -30,7 +30,7 @@ a { color: inherit; }
 .note-title { flex: 0 0 12%; }
 .note-body { flex: 1; resize: none; line-height: 1.45; }
 .note-title::placeholder, .note-body::placeholder { color: #101010; opacity: 1; }
-.note-tool { width: clamp(42px, 7vw, 86px); max-height: 50vh; object-fit: contain; }
+.note-tool { width: clamp(72px, 8vw, 120px); max-height: 60vh; object-fit: contain; }
 .archive-main { padding: 1.5rem var(--page-gutter) 4rem; }
 .archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2rem clamp(1rem, 3vw, 3rem); }
 .archive-note { min-height: 300px; position: relative; display: grid; place-items: center; overflow: hidden; }
