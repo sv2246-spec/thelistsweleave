@@ -3,7 +3,7 @@
 const paperStyles = [
   { id: "sticky-note", label: "Sticky note", file: "sticky%20note.png", alt: "Yellow sticky note" },
   { id: "notepad", label: "Notepad", file: "notepad.png", alt: "Lined notepad paper" },
-  { id: "crumpled-page", label: "Crumpled page", file: "crumpled%20page.webp", alt: "Crumpled lined page" },
+  { id: "crumpled-page", label: "Crumpled", file: "crumpled%20page.webp", alt: "Crumpled lined page" },
   { id: "notebook-page", label: "Notebook page", file: "notebook%20page.png", alt: "Torn notebook page" },
   { id: "paper-napkin", label: "Paper napkin", file: "paper%20napkin.png", alt: "Paper napkin" }
 ];
