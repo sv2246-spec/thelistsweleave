@@ -11,7 +11,7 @@ a { color: inherit; }
 .home-main { min-height: calc(100vh - 108px); display: flex; align-items: center; justify-content: center; position: relative; padding: 1rem 8vw 4rem; }
 .home-notepad { width: min(55vw, 720px, calc((100vh - 190px) * .89)); min-width: 0; position: relative; display: block; transform: rotate(-1deg); }
 .home-paper { width: 100%; display: block; }
-.home-callout { position: absolute; left: 25%; top: 45%; font-size: clamp(1.25rem, 2.5vw, 2.5rem); }
+.home-callout { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); text-align: center; font-size: clamp(1.25rem, 2.5vw, 2.5rem); }
 .home-cursor { position: absolute; width: 26%; right: -12%; top: 52%; }
 .home-pencil { height: min(50vh, 480px); width: auto; max-width: 18vw; object-fit: contain; margin-left: 3vw; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
