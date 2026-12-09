@@ -26,9 +26,14 @@ a { color: inherit; }
 .note-preview { position: relative; width: min(100%, 565px); }
 .note-paper { width: 100%; display: block; }
 .note-fields { position: absolute; inset: 14% 12% 13% 20%; display: flex; flex-direction: column; gap: 1.4rem; }
+.note-preview[data-style="sticky-note"] .note-fields { inset: 30% 17% 13% 17%; }
+.note-preview[data-style="notepad"] .note-fields { inset: 22% 23% 7% 28%; }
+.note-preview[data-style="crumpled-page"] .note-fields { inset: 7% 7% 8% 20%; }
+.note-preview[data-style="notebook-page"] .note-fields { inset: 18% 32% 7% 33%; }
+.note-preview[data-style="paper-napkin"] .note-fields { inset: 14% 10% 12% 11%; }
 .note-title, .note-body { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: clamp(1rem, 1.65vw, 1.65rem); }
 .note-title { flex: 0 0 12%; }
-.note-body { flex: 1; resize: none; line-height: 1.45; }
+.note-body { flex: 1; resize: none; line-height: 1.45; overflow: hidden; overflow-wrap: anywhere; }
 .note-title::placeholder, .note-body::placeholder { color: #101010; opacity: 1; }
 .note-tool { width: clamp(72px, 8vw, 120px); max-height: 60vh; object-fit: contain; }
 .archive-main { padding: 1.5rem var(--page-gutter) 4rem; }

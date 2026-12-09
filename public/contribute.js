@@ -25,8 +25,40 @@ const titleInput = document.querySelector("#list-title");
 const bodyInput = document.querySelector("#list-body");
 const counter = document.querySelector("#word-count");
 const status = document.querySelector("#editor-status");
+const measureCanvas = document.createElement("canvas");
+const measureContext = measureCanvas.getContext("2d");
 let styleIndex = 1;
 let toolIndex = 1;
+let fitFrame = 0;
+
+function queueTextFit() {
+  cancelAnimationFrame(fitFrame);
+  fitFrame = requestAnimationFrame(fitTextToNote);
+}
+
+function fitTextToNote() {
+  for (const field of [titleInput, bodyInput]) {
+    if (!field.dataset.baseFontSize) {
+      field.dataset.baseFontSize = String(parseFloat(getComputedStyle(field).fontSize));
+    }
+
+    const baseSize = Number(field.dataset.baseFontSize);
+    const minSize = 10;
+    const fits = (size) => {
+      field.style.fontSize = `${size}px`;
+      if (field === titleInput) {
+        measureContext.font = getComputedStyle(field).font;
+        const text = field.value || field.placeholder;
+        return measureContext.measureText(text).width <= field.clientWidth - 8;
+      }
+      return field.scrollHeight <= field.clientHeight + 1 && field.scrollWidth <= field.clientWidth + 1;
+    };
+
+    let size = baseSize;
+    while (size > minSize && !fits(size)) size = Math.max(minSize, size - 0.5);
+    fits(size);
+  }
+}
 
 function wordCount(text) {
   return (text.match(/[\p{L}\p{N}]+(?:['\u2019-][\p{L}\p{N}]+)*/gu) || []).length;
@@ -46,6 +78,7 @@ function updateStyle() {
   styleButton.childNodes[0].nodeValue = `CHOOSE STYLE \u00b7 ${style.label.toUpperCase()} `;
   styleButton.setAttribute("aria-label", `Choose note style; current style is ${style.label}.`);
   status.textContent = `Note style: ${style.label}.`;
+  queueTextFit();
 }
 
 function updateTool() {
@@ -56,6 +89,7 @@ function updateTool() {
   colorButton.childNodes[0].nodeValue = `CHOOSE COLOR \u00b7 ${tool.label.toUpperCase()} `;
   colorButton.setAttribute("aria-label", `Choose writing utensil; current utensil is ${tool.label}.`);
   status.textContent = `Writing tool: ${tool.label}.`;
+  queueTextFit();
 }
 
 function readSavedNotes() {
@@ -84,7 +118,16 @@ bodyInput.addEventListener("input", () => {
     status.textContent = "A list can contain up to 150 words.";
   }
   updateWordCount();
+  queueTextFit();
 });
+
+titleInput.addEventListener("input", queueTextFit);
+paperImage.addEventListener("load", queueTextFit);
+window.addEventListener("resize", queueTextFit);
+if ("ResizeObserver" in window) {
+  new ResizeObserver(queueTextFit).observe(preview);
+}
+if (document.fonts?.ready) document.fonts.ready.then(queueTextFit);
 
 submitButton.addEventListener("click", () => {
   const body = bodyInput.value.trim();
@@ -115,6 +158,7 @@ submitButton.addEventListener("click", () => {
     titleInput.value = "";
     bodyInput.value = "";
     updateWordCount();
+    queueTextFit();
     status.textContent = "Your list is saved in this browser. Visit the Archive to see it.";
   } catch {
     status.textContent = "This browser could not save your list. Check its storage settings and try again.";
@@ -122,3 +166,4 @@ submitButton.addEventListener("click", () => {
 });
 
 updateWordCount();
+queueTextFit();
