@@ -6,7 +6,7 @@ const papers = {
   notepad: { file: "notepad.png", alt: "Notepad" },
   "crumpled-page": { file: "crumpled%20page.webp", alt: "Crumpled page" },
   "notebook-page": { file: "notebook%20page.png", alt: "Notebook page" },
-  "paper-napkin": { file: "paper%20napkin.png", alt: "Paper napkin" }
+  "paper-napkin": { file: "paper%20napkin.png", alt: "Napkin" }
 };
 
 const communitySection = document.querySelector(".community-archive");

@@ -5,7 +5,7 @@ const paperStyles = [
   { id: "notepad", label: "Notepad", file: "notepad.png", alt: "Lined notepad paper" },
   { id: "crumpled-page", label: "Crumpled", file: "crumpled%20page.webp", alt: "Crumpled lined page" },
   { id: "notebook-page", label: "Page", file: "notebook%20page.png", alt: "Torn notebook page" },
-  { id: "paper-napkin", label: "Paper napkin", file: "paper%20napkin.png", alt: "Paper napkin" }
+  { id: "paper-napkin", label: "Napkin", file: "paper%20napkin.png", alt: "Napkin" }
 ];
 
 const writingTools = [
