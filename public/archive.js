@@ -2,7 +2,7 @@
 
 const storageKey = "thelistsweleave.notes.v1";
 const papers = {
-  "sticky-note": { file: "sticky%20note.png", alt: "Sticky note" },
+  "sticky-note": { file: "sticky%20note.png", alt: "Post-it note" },
   notepad: { file: "notepad.png", alt: "Notepad" },
   "crumpled-page": { file: "crumpled%20page.webp", alt: "Crumpled page" },
   "notebook-page": { file: "notebook%20page.png", alt: "Notebook page" },

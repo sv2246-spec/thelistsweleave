@@ -1,7 +1,7 @@
 "use strict";
 
 const paperStyles = [
-  { id: "sticky-note", label: "Sticky note", file: "sticky%20note.png", alt: "Yellow sticky note" },
+  { id: "sticky-note", label: "Post-it", file: "sticky%20note.png", alt: "Yellow Post-it note" },
   { id: "notepad", label: "Notepad", file: "notepad.png", alt: "Lined notepad paper" },
   { id: "crumpled-page", label: "Crumpled", file: "crumpled%20page.webp", alt: "Crumpled lined page" },
   { id: "notebook-page", label: "Page", file: "notebook%20page.png", alt: "Torn notebook page" },
