@@ -27,8 +27,8 @@ a { color: inherit; }
 .note-paper { width: 100%; display: block; }
 .note-fields { position: absolute; inset: 10%; display: flex; flex-direction: column; gap: .8rem; }
 .note-preview[data-style="sticky-note"] .note-fields { inset: 22% 13% 14%; }
-.note-preview[data-style="notepad"] .note-fields { inset: 22% 24% 11% 29%; gap: 0; }
-.note-preview[data-style="crumpled-page"] .note-fields { inset: 5% 10% 10% 20%; gap: 0; }
+.note-preview[data-style="notepad"] .note-fields { inset: 22% 24% 11% 29%; gap: clamp(.85rem, 3.8cqw, 1.75rem); }
+.note-preview[data-style="crumpled-page"] .note-fields { inset: 5% 10% 10% 20%; gap: clamp(.85rem, 4.4cqw, 1.75rem); }
 .note-preview[data-style="notebook-page"] .note-fields { inset: 14% 35%; }
 .note-preview[data-style="paper-napkin"] .note-fields { inset: 12%; }
 .note-title, .note-body { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: clamp(.85rem, 1.2vw, 1.2rem); }
@@ -51,8 +51,8 @@ a { color: inherit; }
 .archive-note > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .archive-note-copy { position: absolute; inset: 10%; display: flex; flex-direction: column; gap: .45rem; min-width: 0; min-height: 0; overflow: hidden; font-family: 'Patrick Hand', cursive; font-size: clamp(.75rem, 1vw, 1rem); line-height: 1.25; }
 .archive-note[data-style="sticky-note"] .archive-note-copy { inset: 22% 13% 14%; }
-.archive-note[data-style="notepad"] .archive-note-copy { inset: 22% 24% 11% 29%; gap: 0; line-height: clamp(.75rem, 3.8cqw, 1.2rem); }
-.archive-note[data-style="crumpled-page"] .archive-note-copy { inset: 5% 10% 10% 20%; gap: 0; line-height: clamp(.75rem, 4.4cqw, 1.2rem); }
+.archive-note[data-style="notepad"] .archive-note-copy { inset: 22% 24% 11% 29%; gap: clamp(.75rem, 3.8cqw, 1.2rem); line-height: clamp(.75rem, 3.8cqw, 1.2rem); }
+.archive-note[data-style="crumpled-page"] .archive-note-copy { inset: 5% 10% 10% 20%; gap: clamp(.75rem, 4.4cqw, 1.2rem); line-height: clamp(.75rem, 4.4cqw, 1.2rem); }
 .archive-note[data-style="notebook-page"] .archive-note-copy { inset: 14% 35%; }
 .archive-note[data-style="paper-napkin"] .archive-note-copy { inset: 12%; }
 .archive-note-copy h2 { flex: 0 0 auto; max-width: 100%; overflow: hidden; margin: 0; font-size: 1.1em; font-weight: 400; line-height: inherit; white-space: nowrap; }
