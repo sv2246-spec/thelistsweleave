@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Review reports on lists left in the archive.">
+    <title>Moderation &middot; thelistsweleave</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="thelistsweleave home">THELISTSWELLEAVE.</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/archive.html">ARCHIVE.</a>
+        <a href="/contribute.html">CONTRIBUTE.</a>
+      </nav>
+    </header>
+    <main class="moderation-main">
+      <h1>Moderation queue</h1>
+      <p id="moderation-status" role="status" aria-live="polite">Checking moderator access…</p>
+      <form class="moderation-login" id="moderation-login" hidden>
+        <label for="moderation-password">Moderator password</label>
+        <input id="moderation-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="outline-button" type="submit">SIGN IN</button>
+      </form>
+      <button class="outline-button moderation-logout" id="moderation-logout" type="button" hidden>SIGN OUT</button>
+      <section class="moderation-queue" id="moderation-queue" aria-label="Reported lists" hidden>
+        <div class="moderation-grid" id="moderation-items"></div>
+      </section>
+    </main>
+    <script src="/moderation.js" defer></script>
+  </body>
+</html>

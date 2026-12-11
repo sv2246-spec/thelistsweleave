@@ -14,7 +14,6 @@ const writingTools = [
   { id: "marker", label: "Marker", file: "marker.png", alt: "Red marker" }
 ];
 
-const storageKey = "thelistsweleave.notes.v1";
 const preview = document.querySelector("#note-preview");
 const paperImage = preview.querySelector(".note-paper");
 const toolImage = document.querySelector(".note-tool");
@@ -92,15 +91,6 @@ function updateTool() {
   queueTextFit();
 }
 
-function readSavedNotes() {
-  try {
-    const notes = JSON.parse(localStorage.getItem(storageKey) || "[]");
-    return Array.isArray(notes) ? notes : [];
-  } catch {
-    return [];
-  }
-}
-
 styleButton.addEventListener("click", () => {
   styleIndex = (styleIndex + 1) % paperStyles.length;
   updateStyle();
@@ -129,7 +119,7 @@ if ("ResizeObserver" in window) {
 }
 if (document.fonts?.ready) document.fonts.ready.then(queueTextFit);
 
-submitButton.addEventListener("click", () => {
+submitButton.addEventListener("click", async () => {
   const body = bodyInput.value.trim();
   if (!body) {
     status.textContent = "Add your list before leaving it.";
@@ -143,25 +133,32 @@ submitButton.addEventListener("click", () => {
   }
 
   const note = {
-    id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
     title: titleInput.value.trim(),
     body,
     style: paperStyles[styleIndex].id,
-    tool: writingTools[toolIndex].id,
-    createdAt: new Date().toISOString()
+    tool: writingTools[toolIndex].id
   };
 
+  submitButton.disabled = true;
+  status.textContent = "Saving your list…";
   try {
-    const notes = readSavedNotes();
-    notes.unshift(note);
-    localStorage.setItem(storageKey, JSON.stringify(notes));
+    const response = await fetch("/api/notes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(note)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Your list could not be saved.");
+
     titleInput.value = "";
     bodyInput.value = "";
     updateWordCount();
     queueTextFit();
-    status.textContent = "Your list is saved in this browser. Visit the Archive to see it.";
-  } catch {
-    status.textContent = "This browser could not save your list. Check its storage settings and try again.";
+    status.textContent = "Your list has been saved. Visit the Archive to see it.";
+  } catch (error) {
+    status.textContent = error.message || "Your list could not be saved. Please try again.";
+  } finally {
+    submitButton.disabled = false;
   }
 });
 

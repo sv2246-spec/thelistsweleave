@@ -17,11 +17,32 @@
     </header>
     <main class="archive-main">
       <h1 class="visually-hidden">Archive</h1>
-      <section class="community-archive" aria-labelledby="community-heading" hidden>
+      <section class="community-archive" aria-labelledby="community-heading">
         <h2 id="community-heading">Lists left here</h2>
+        <p class="archive-status" id="archive-status" role="status" aria-live="polite">Loading lists…</p>
         <div class="archive-grid" id="community-notes"></div>
       </section>
     </main>
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="report-heading">
+      <form id="report-form" method="dialog">
+        <h2 id="report-heading">Report this list</h2>
+        <p id="report-note-label">Choose the reason for your report.</p>
+        <label for="report-reason">Reason</label>
+        <select id="report-reason" name="reason" required>
+          <option value="spam">Spam or advertising</option>
+          <option value="harmful">Harmful content</option>
+          <option value="personal-information">Personal information</option>
+          <option value="other">Other concern</option>
+        </select>
+        <label for="report-details">Details (optional)</label>
+        <textarea id="report-details" name="details" maxlength="500" rows="4"></textarea>
+        <p class="report-status" id="report-status" role="status" aria-live="polite"></p>
+        <div class="report-actions">
+          <button class="outline-button" id="cancel-report" type="button">CANCEL</button>
+          <button class="outline-button submit-button" id="send-report" type="submit">SEND REPORT</button>
+        </div>
+      </form>
+    </dialog>
     <script src="/archive.js" defer></script>
   </body>
 </html>
