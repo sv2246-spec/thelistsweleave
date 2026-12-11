@@ -8,12 +8,9 @@ a { color: inherit; }
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 4vw, 4.5rem); }
 .site-nav a { padding: .35rem .8rem; border: 3px solid transparent; border-radius: 14px; }
 .site-nav a.current { border-color: #080808; }
-.home-main { --home-note-width: min(55vw, 720px, calc((100vh - 190px) * .89)); --home-note-half: min(27.5vw, 360px, calc((100vh - 190px) * .445)); --home-cursor-offset: min(19.8vw, 259.2px, calc((100vh - 190px) * .3204)); --home-cursor-width: min(14.3vw, 187.2px, calc((100vh - 190px) * .2314)); min-height: calc(100vh - 108px); display: flex; align-items: center; justify-content: center; position: relative; padding: 1rem 8vw 4rem; }
-.home-notepad { width: var(--home-note-width); min-width: 0; position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%, -50%) rotate(-1deg); }
-.home-paper { width: 100%; display: block; }
-.home-callout { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-size: clamp(1.25rem, 2.5vw, 2.5rem); pointer-events: none; }
-.home-cursor { position: absolute; left: calc(50% + var(--home-cursor-offset)); top: 55%; width: var(--home-cursor-width); pointer-events: none; }
-.home-pencil { position: absolute; left: calc(50% + var(--home-note-half) + 1vw); top: 50%; height: min(60vh, 600px); width: auto; max-width: 18vw; object-fit: contain; transform: translateY(-50%) rotate(6deg); }
+.home-main { min-height: calc(100vh - 108px); display: flex; align-items: center; justify-content: center; padding: 1rem 8vw 4rem; }
+.home-button { display: block; width: min(92vw, 1080px, calc(100vh - 190px)); }
+.home-button img { display: block; width: 100%; height: auto; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
@@ -73,8 +70,6 @@ a { color: inherit; }
   .wordmark, .site-nav a { font-size: clamp(1.05rem, 5vw, 1.65rem); }
   .site-nav a { padding: .3rem .5rem; border-width: 2px; }
   .home-main { min-height: 70vh; padding-top: 2rem; }
-  .home-main { --home-note-width: min(70vw, 420px, calc((100vh - 190px) * .89)); --home-note-half: min(35vw, 210px, calc((100vh - 190px) * .445)); --home-cursor-offset: min(25.2vw, 151.2px, calc((100vh - 190px) * .3204)); --home-cursor-width: min(18.2vw, 109.2px, calc((100vh - 190px) * .2314)); }
-  .home-pencil { left: calc(50% + var(--home-note-half) - 1.5rem); height: min(42vh, 360px); max-width: 20vw; }
   .contribute-main { grid-template-columns: 1fr; gap: 2rem; }
   .editor-controls { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .outline-button { min-height: 66px; padding: .7rem 3.2rem .7rem .7rem; font-size: clamp(.9rem, 3.5vw, 1.2rem); }
@@ -87,8 +82,6 @@ a { color: inherit; }
 }
 @media (max-width: 480px) {
   .home-main { padding-inline: 1rem; }
-  .home-main { --home-note-width: min(70vw, calc((100vh - 190px) * .89)); --home-note-half: min(35vw, calc((100vh - 190px) * .445)); --home-cursor-offset: min(25.2vw, calc((100vh - 190px) * .3204)); --home-cursor-width: min(18.2vw, calc((100vh - 190px) * .2314)); }
-  .home-pencil { max-width: 17vw; }
   .archive-grid { grid-template-columns: 1fr; }
   .note-tool { display: none; }
 }
