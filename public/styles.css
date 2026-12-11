@@ -42,10 +42,10 @@ a { color: inherit; }
 #note-preview[data-tool="marker"] + .note-tool { transform: scale(1.55); }
 .archive-main { padding: 1.5rem var(--page-gutter) 4rem; }
 .archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2rem clamp(1rem, 3vw, 3rem); }
-#community-notes { display: block; columns: 5; column-gap: clamp(1rem, 2.5vw, 3rem); }
+#community-notes { display: block; columns: 3; column-gap: clamp(1rem, 2.5vw, 3rem); }
 #community-notes .archive-note { display: inline-block; width: 100%; margin: 0 0 clamp(1rem, 2.5vw, 3rem); break-inside: avoid; }
 @media (max-width: 1200px) {
-  #community-notes { columns: 4; }
+  #community-notes { columns: 2; }
   .moderation-grid { columns: 4; }
 }
 .archive-note { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; container-type: inline-size; }
