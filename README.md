@@ -4,7 +4,7 @@ An anonymous archive for the lists people leave behind. The Express app stores n
 
 ## Run the app
 
-Install the dependencies with `npm install`, then start the server with `npm start`. Configure these environment variables in the Node host before starting it:
+Install the dependencies with `npm install`, then start the local server with `npm start`. The site pages can load without a database, but API requests return a diagnostic `503` until these environment variables are configured in the Node host:
 
 - `DATABASE_URL`: PostgreSQL connection string from the managed database.
 - `MODERATOR_PASSWORD`: a strong, private password for the moderation queue.
@@ -12,7 +12,9 @@ Install the dependencies with `npm install`, then start the server with `npm sta
 - `PORT`: optional; the app uses `3000` when the host does not provide a port.
 - `TRUST_PROXY_HOPS`: optional number of trusted reverse proxies in front of the app. Set this only to the count used by the host so IP-based request limits use the forwarded client address safely.
 
-For a database host that requires TLS, configure `PGSSLMODE=require` or use its documented SSL settings in `DATABASE_URL`. The database role needs permission to create the tables and indexes on first startup. The app creates the schema automatically.
+`server.js` exports the Express application for Vercel and starts a local listener only when run directly with `npm start`. Configure the required variables in both Vercel Preview and Production if both environments are used, then redeploy. Static images are stored under `public/media` so Vercel can serve them from its CDN.
+
+For a database host that requires TLS, configure `PGSSLMODE=require` or use its documented SSL settings in `DATABASE_URL`. The database role needs permission to create the tables and indexes on the first API request. The app creates the schema automatically.
 
 Do not commit `.env` files or `node_modules`. Set secrets in the local process environment or the hosting provider's environment-variable settings.
 

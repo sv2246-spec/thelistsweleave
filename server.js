@@ -10,6 +10,8 @@ const port = Number(process.env.PORT) || 3000;
 const databaseUrl = process.env.DATABASE_URL;
 const moderatorPassword = process.env.MODERATOR_PASSWORD;
 const moderatorSessionSecret = process.env.MODERATOR_SESSION_SECRET;
+let pool;
+let databaseReady;
 const sessionCookieName = "moderator_session";
 const sessionDurationMs = 8 * 60 * 60 * 1000;
 const allowedStyles = new Set(["sticky-note", "notepad", "crumpled-page", "notebook-page", "paper-napkin"]);
@@ -17,27 +19,53 @@ const allowedTools = new Set(["pencil", "pen", "marker"]);
 const allowedReportReasons = new Set(["spam", "harmful", "personal-information", "other"]);
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-if (!databaseUrl) throw new Error("DATABASE_URL must be configured.");
-if (!moderatorPassword) throw new Error("MODERATOR_PASSWORD must be configured.");
-if (Buffer.byteLength(moderatorPassword) < 16) throw new Error("MODERATOR_PASSWORD must contain at least 16 bytes.");
-if (!moderatorSessionSecret || Buffer.byteLength(moderatorSessionSecret) < 32) {
-  throw new Error("MODERATOR_SESSION_SECRET must contain at least 32 bytes.");
-}
-
 const trustProxyHops = process.env.TRUST_PROXY_HOPS;
 if (trustProxyHops && /^\d+$/.test(trustProxyHops)) app.set("trust proxy", Number(trustProxyHops));
 
-const pool = new Pool({
-  connectionString: databaseUrl,
-  max: 10,
-  idleTimeoutMillis: 30_000,
-  connectionTimeoutMillis: 5_000
-});
-pool.on("error", (error) => console.error("Unexpected PostgreSQL pool error:", error));
+function getPool() {
+  if (!databaseUrl) throw new Error("DATABASE_URL is not configured.");
+  if (!pool) {
+    pool = new Pool({
+      connectionString: databaseUrl,
+      max: 10,
+      idleTimeoutMillis: 30_000,
+      connectionTimeoutMillis: 5_000
+    });
+    pool.on("error", (error) => console.error("Unexpected PostgreSQL pool error:", error));
+  }
+  return pool;
+}
 
 app.use(express.json({ limit: "16kb", strict: true }));
 app.use(express.static(path.join(__dirname, "public")));
-app.use("/media", express.static(path.join(__dirname, "Media")));
+
+async function ensureDatabase(req, res, next) {
+  if (!databaseUrl) return res.status(503).json({ error: "Server configuration is incomplete: DATABASE_URL is not set." });
+  if (req.originalUrl.startsWith("/api/moderation")) {
+    if (!moderatorPassword || Buffer.byteLength(moderatorPassword) < 16) {
+      return res.status(503).json({ error: "Moderator access is not configured." });
+    }
+    if (!moderatorSessionSecret || Buffer.byteLength(moderatorSessionSecret) < 32) {
+      return res.status(503).json({ error: "Moderator access is not configured." });
+    }
+  }
+
+  try {
+    if (!databaseReady) {
+      databaseReady = initializeDatabase().catch((error) => {
+        databaseReady = undefined;
+        throw error;
+      });
+    }
+    await databaseReady;
+    next();
+  } catch (error) {
+    console.error("Database initialization failed:", error);
+    res.status(503).json({ error: "The database is unavailable. Check DATABASE_URL and database access." });
+  }
+}
+
+app.use("/api", ensureDatabase);
 
 const rateBuckets = new Map();
 function rateLimit({ limit, windowMs, message }) {
@@ -163,7 +191,7 @@ function setModeratorCookie(req, res, token, maxAgeSeconds) {
 }
 
 async function runNoteModeration(noteId, action) {
-  const client = await pool.connect();
+  const client = await getPool().connect();
   try {
     await client.query("BEGIN");
     const hidden = action === "hide";
@@ -193,7 +221,7 @@ async function runNoteModeration(noteId, action) {
 
 app.get("/api/notes", async (req, res, next) => {
   try {
-    const result = await pool.query(
+    const result = await getPool().query(
       `SELECT id, title, body, style, tool, created_at AS "createdAt"
        FROM notes
        WHERE is_hidden = FALSE
@@ -212,7 +240,7 @@ app.post("/api/notes", limitSubmissions, async (req, res, next) => {
 
   try {
     const { title, body, style, tool } = parsed.value;
-    const result = await pool.query(
+    const result = await getPool().query(
       `INSERT INTO notes (id, title, body, style, tool)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING id, title, body, style, tool, created_at AS "createdAt"`,
@@ -230,9 +258,9 @@ app.post("/api/notes/:noteId/reports", limitReports, async (req, res, next) => {
   if (parsed.error) return res.status(400).json({ error: parsed.error });
 
   try {
-    const exists = await pool.query("SELECT id FROM notes WHERE id = $1 AND is_hidden = FALSE", [req.params.noteId]);
+    const exists = await getPool().query("SELECT id FROM notes WHERE id = $1 AND is_hidden = FALSE", [req.params.noteId]);
     if (!exists.rowCount) return res.status(404).json({ error: "List not found." });
-    const result = await pool.query(
+    const result = await getPool().query(
       `INSERT INTO reports (id, note_id, reason, details)
        VALUES ($1, $2, $3, $4)
        RETURNING id, note_id AS "noteId", reason, details, created_at AS "createdAt", status`,
@@ -260,7 +288,7 @@ app.post("/api/moderation/logout", requireSameOrigin, (req, res) => {
 
 app.get("/api/moderation/reports", requireModerator, async (req, res, next) => {
   try {
-    const result = await pool.query(
+    const result = await getPool().query(
       `SELECT
          jsonb_build_object(
            'id', n.id,
@@ -322,7 +350,7 @@ app.post("/api/moderation/notes/:noteId/restore", requireSameOrigin, requireMode
 app.post("/api/moderation/notes/:noteId/dismiss-reports", requireSameOrigin, requireModerator, async (req, res, next) => {
   if (!uuidPattern.test(req.params.noteId)) return res.status(404).json({ error: "List not found." });
   try {
-    const result = await pool.query(
+    const result = await getPool().query(
       "UPDATE reports SET status = 'dismissed' WHERE note_id = $1 AND status = 'pending' RETURNING id",
       [req.params.noteId]
     );
@@ -345,7 +373,7 @@ app.use((error, req, res, next) => {
 });
 
 async function initializeDatabase() {
-  await pool.query(`
+  await getPool().query(`
     CREATE TABLE IF NOT EXISTS notes (
       id UUID PRIMARY KEY,
       title TEXT NOT NULL DEFAULT '',
@@ -369,12 +397,8 @@ async function initializeDatabase() {
   `);
 }
 
-async function start() {
-  await initializeDatabase();
+module.exports = app;
+
+if (require.main === module) {
   app.listen(port, () => console.log(`Server listening on port ${port}`));
 }
-
-start().catch((error) => {
-  console.error("Server startup failed:", error);
-  process.exitCode = 1;
-});
