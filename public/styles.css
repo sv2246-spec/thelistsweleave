@@ -11,9 +11,9 @@ a { color: inherit; }
 .home-main { min-height: calc(100vh - 108px); display: flex; align-items: center; justify-content: center; position: relative; padding: 1rem 8vw 4rem; }
 .home-notepad { width: min(55vw, 720px, calc((100vh - 190px) * .89)); min-width: 0; position: relative; display: block; transform: rotate(-1deg); }
 .home-paper { width: 100%; display: block; }
-.home-callout { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); text-align: center; font-size: clamp(1.25rem, 2.5vw, 2.5rem); }
+.home-callout { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-size: clamp(1.25rem, 2.5vw, 2.5rem); pointer-events: none; }
 .home-cursor { position: absolute; width: 26%; right: -12%; top: 52%; }
-.home-pencil { height: min(50vh, 480px); width: auto; max-width: 18vw; object-fit: contain; margin-left: 3vw; }
+.home-pencil { height: min(60vh, 600px); width: auto; max-width: 18vw; object-fit: contain; margin-left: 1vw; transform: rotate(6deg); }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
@@ -74,7 +74,7 @@ a { color: inherit; }
   .site-nav a { padding: .3rem .5rem; border-width: 2px; }
   .home-main { min-height: 70vh; padding-top: 2rem; }
   .home-notepad { width: min(70vw, 420px, calc((100vh - 190px) * .89)); }
-  .home-pencil { height: min(42vh, 360px); max-width: 20vw; margin-left: 1rem; }
+  .home-pencil { height: min(42vh, 360px); max-width: 20vw; margin-left: .5rem; }
   .contribute-main { grid-template-columns: 1fr; gap: 2rem; }
   .editor-controls { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .outline-button { min-height: 66px; padding: .7rem 3.2rem .7rem .7rem; font-size: clamp(.9rem, 3.5vw, 1.2rem); }
