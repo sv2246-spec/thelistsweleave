@@ -2,7 +2,7 @@
   "name": "thelistsweleave",
   "version": "1.0.0",
   "private": true,
-  "description": "Anonymous list archive with PostgreSQL persistence and moderation tools",
+  "description": "Anonymous list archive with PostgreSQL persistence",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
