@@ -9,7 +9,7 @@ a { color: inherit; }
 .site-nav a { padding: .35rem .8rem; border: 3px solid transparent; border-radius: 14px; }
 .site-nav a.current { border-color: #080808; }
 .home-hero { min-height: calc(100vh - 108px); min-height: calc(100svh - 108px); display: flex; align-items: center; justify-content: center; padding: 2rem var(--page-gutter) 4rem; }
-.home-hero-copy { max-width: 58rem; text-align: center; font-size: clamp(1.2rem, 2.6vw, 2.25rem); line-height: 1.45; }
+.home-hero-copy { max-width: 58rem; text-align: center; font-size: clamp(1.2rem, 2.6vw, 2.25rem); line-height: 1.45; text-transform: capitalize; }
 .home-hero-copy h1, .home-hero-copy p { margin: 0; font-size: inherit; font-weight: 400; }
 .home-hero-copy p { margin-top: 1.5em; }
 .home-cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 8vw 4rem; }
