@@ -94,6 +94,14 @@ a { color: inherit; }
   #community-notes { columns: 1; }
   .note-tool { display: none; }
 }
+@media (min-width: 360px) and (max-width: 412px) {
+  .site-header { align-items: stretch; }
+  .wordmark { align-self: flex-start; }
+  .site-nav { flex-direction: column; align-items: stretch; gap: .25rem; }
+  .site-nav a { width: fit-content; }
+  .site-nav a:first-child { align-self: center; }
+  .site-nav a:last-child { align-self: flex-end; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
