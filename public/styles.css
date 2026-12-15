@@ -8,7 +8,11 @@ a { color: inherit; }
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 4vw, 4.5rem); }
 .site-nav a { padding: .35rem .8rem; border: 3px solid transparent; border-radius: 14px; }
 .site-nav a.current { border-color: #080808; }
-.home-main { min-height: calc(100vh - 108px); display: flex; align-items: center; justify-content: center; padding: 1rem 8vw 4rem; }
+.home-hero { min-height: calc(100vh - 108px); min-height: calc(100svh - 108px); display: flex; align-items: center; justify-content: center; padding: 2rem var(--page-gutter) 4rem; }
+.home-hero-copy { max-width: 58rem; text-align: center; font-size: clamp(1.2rem, 2.6vw, 2.25rem); line-height: 1.45; }
+.home-hero-copy h1, .home-hero-copy p { margin: 0; font-size: inherit; font-weight: 400; }
+.home-hero-copy p { margin-top: 1.5em; }
+.home-cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 8vw 4rem; }
 .home-button { display: block; width: min(92vw, 1080px, calc(100vh - 190px)); }
 .home-button img { display: block; width: 100%; height: auto; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
@@ -76,7 +80,7 @@ a { color: inherit; }
   .site-nav { width: 100%; justify-content: space-between; gap: .5rem; }
   .wordmark, .site-nav a { font-size: clamp(1.05rem, 5vw, 1.65rem); }
   .site-nav a { padding: .3rem .5rem; border-width: 2px; }
-  .home-main { min-height: 70vh; padding-top: 2rem; }
+  .home-hero { min-height: 70vh; min-height: 70svh; padding-top: 2rem; }
   .contribute-main { grid-template-columns: 1fr; gap: 2rem; }
   .editor-controls { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .outline-button { min-height: 66px; padding: .7rem 3.2rem .7rem .7rem; font-size: clamp(.9rem, 3.5vw, 1.2rem); }
@@ -89,7 +93,8 @@ a { color: inherit; }
   .archive-note { min-height: 0; }
 }
 @media (max-width: 480px) {
-  .home-main { padding-inline: 1rem; }
+  .home-hero { padding-inline: 1rem; }
+  .home-cta { padding-inline: 1rem; }
   .archive-grid { grid-template-columns: 1fr; }
   #community-notes { columns: 1; }
   .note-tool { display: none; }
