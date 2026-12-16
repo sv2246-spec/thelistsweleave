@@ -43,6 +43,7 @@ let toolIndex = 1;
 let bulletIndex = 0;
 let fitFrame = 0;
 let savedSelection = null;
+const activeInlineFormats = { strong: false, em: false };
 
 function editorText() {
   return (bodyInput.innerText || bodyInput.textContent || "").replace(/\r/g, "").replace(/\u00a0/g, " ").trim();
@@ -131,8 +132,8 @@ document.addEventListener("selectionchange", () => {
   const selection = window.getSelection();
   if (selection?.rangeCount && selectionIsInEditor(selection.getRangeAt(0))) {
     savedSelection = selection.getRangeAt(0).cloneRange();
-    boldButton.setAttribute("aria-pressed", String(document.queryCommandState("bold")));
-    italicButton.setAttribute("aria-pressed", String(document.queryCommandState("italic")));
+    boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
+    italicButton.setAttribute("aria-pressed", String(activeInlineFormats.em));
   }
 });
 
@@ -159,7 +160,7 @@ function requireTextSelection() {
 
 function toggleInlineFormat(tag) {
   const range = requireTextSelection();
-  if (!range) return null;
+  if (!range || range.collapsed) return null;
 
   const matchingAncestor = (node) => {
     let element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
@@ -243,17 +244,60 @@ for (const button of [boldButton, italicButton, bulletButton, alignmentButton]) 
 }
 
 boldButton.addEventListener("click", () => {
+  const range = restoreEditorSelection();
+  if (!range) return;
+  if (range.collapsed) {
+    activeInlineFormats.strong = !activeInlineFormats.strong;
+    boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
+    return;
+  }
   const isBold = toggleInlineFormat("strong");
   if (isBold === null) return;
+  activeInlineFormats.strong = isBold;
   boldButton.setAttribute("aria-pressed", String(isBold));
   queueTextFit();
 });
 
 italicButton.addEventListener("click", () => {
+  const range = restoreEditorSelection();
+  if (!range) return;
+  if (range.collapsed) {
+    activeInlineFormats.em = !activeInlineFormats.em;
+    italicButton.setAttribute("aria-pressed", String(activeInlineFormats.em));
+    return;
+  }
   const isItalic = toggleInlineFormat("em");
   if (isItalic === null) return;
+  activeInlineFormats.em = isItalic;
   italicButton.setAttribute("aria-pressed", String(isItalic));
   queueTextFit();
+});
+
+bodyInput.addEventListener("beforeinput", (event) => {
+  if (event.inputType !== "insertText" || !event.data || (!activeInlineFormats.strong && !activeInlineFormats.em)) return;
+  const range = restoreEditorSelection();
+  if (!range || !range.collapsed) return;
+  event.preventDefault();
+  const text = document.createTextNode(event.data);
+  let content = text;
+  if (activeInlineFormats.em) {
+    const italic = document.createElement("em");
+    italic.append(content);
+    content = italic;
+  }
+  if (activeInlineFormats.strong) {
+    const bold = document.createElement("strong");
+    bold.append(content);
+    content = bold;
+  }
+  range.insertNode(content);
+  range.setStartAfter(content);
+  range.collapse(true);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  savedSelection = range.cloneRange();
+  updateEditorInput();
 });
 
 bulletButton.addEventListener("click", () => {
@@ -387,6 +431,8 @@ submitButton.addEventListener("click", async () => {
     bodyInput.replaceChildren();
     bodyInput.removeAttribute("data-align");
     savedSelection = null;
+    activeInlineFormats.strong = false;
+    activeInlineFormats.em = false;
     updateWordCount();
     bulletIndex = 0;
     updateBulletButton();
