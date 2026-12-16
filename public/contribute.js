@@ -157,6 +157,56 @@ function requireTextSelection() {
   return range;
 }
 
+function toggleInlineFormat(tag) {
+  const range = requireTextSelection();
+  if (!range) return null;
+
+  const matchingAncestor = (node) => {
+    let element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    while (element && element !== bodyInput) {
+      if (element.tagName.toLowerCase() === tag) return element;
+      element = element.parentElement;
+    }
+    return null;
+  };
+
+  const unwrapMatching = (root) => {
+    for (const element of [...root.querySelectorAll(tag)]) {
+      const parent = element.parentNode;
+      while (element.firstChild) parent.insertBefore(element.firstChild, element);
+      element.remove();
+    }
+  };
+
+  const removeFormat = Boolean(matchingAncestor(range.startContainer) && matchingAncestor(range.endContainer));
+  const fragment = range.extractContents();
+  let firstInserted;
+  let lastInserted;
+  if (removeFormat) {
+    unwrapMatching(fragment);
+    firstInserted = fragment.firstChild;
+    lastInserted = fragment.lastChild;
+    range.insertNode(fragment);
+  } else {
+    const wrapper = document.createElement(tag);
+    wrapper.append(fragment);
+    firstInserted = wrapper;
+    lastInserted = wrapper;
+    range.insertNode(wrapper);
+  }
+
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  const updatedRange = document.createRange();
+  if (firstInserted && lastInserted) {
+    updatedRange.setStartBefore(firstInserted);
+    updatedRange.setEndAfter(lastInserted);
+  }
+  selection.addRange(updatedRange);
+  savedSelection = updatedRange.cloneRange();
+  return !removeFormat;
+}
+
 function selectedLists(range) {
   return [...bodyInput.querySelectorAll("ul")].filter((list) => range.intersectsNode(list));
 }
@@ -193,16 +243,16 @@ for (const button of [boldButton, italicButton, bulletButton, alignmentButton]) 
 }
 
 boldButton.addEventListener("click", () => {
-  if (!requireTextSelection()) return;
-  document.execCommand("bold");
-  boldButton.setAttribute("aria-pressed", String(document.queryCommandState("bold")));
+  const isBold = toggleInlineFormat("strong");
+  if (isBold === null) return;
+  boldButton.setAttribute("aria-pressed", String(isBold));
   queueTextFit();
 });
 
 italicButton.addEventListener("click", () => {
-  if (!requireTextSelection()) return;
-  document.execCommand("italic");
-  italicButton.setAttribute("aria-pressed", String(document.queryCommandState("italic")));
+  const isItalic = toggleInlineFormat("em");
+  if (isItalic === null) return;
+  italicButton.setAttribute("aria-pressed", String(isItalic));
   queueTextFit();
 });
 
