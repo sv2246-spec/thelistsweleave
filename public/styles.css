@@ -13,14 +13,14 @@ a { color: inherit; }
 .home-nav a, .home-invitation { position: absolute; display: block; color: inherit; font-family: "Redaction 35", serif; font-size: clamp(1.15rem, 3vw, 3.5rem); font-weight: 400; line-height: 1.15; text-decoration: none; text-transform: uppercase; white-space: nowrap; pointer-events: auto; }
 .home-archive-link { top: 7.5vh; left: 4.5vw; }
 .home-contribute-link { top: 14vh; left: 38vw; }
-.home-wordmark { right: 4.5vw; bottom: 20vh; }
+.home-wordmark { right: 4.5vw; bottom: 16vh; }
 .home-main { min-height: 100vh; min-height: 100svh; }
 .home-hero { position: absolute; top: 24.5vh; left: 0; width: 100%; }
 .home-hero-copy { width: 100%; font-family: "Redaction 35", serif; font-size: clamp(1.15rem, 3vw, 3.5rem); font-weight: 400; line-height: 1.4; text-align: left; text-transform: uppercase; }
 .home-hero-copy h1, .home-hero-copy p { margin: 0; font-size: inherit; font-weight: 400; }
 .home-hero-copy p { margin-top: 8vh; }
 .home-footer { position: absolute; inset: 0; pointer-events: none; }
-.home-invitation { bottom: 20vh; left: 0; }
+.home-invitation { bottom: 16vh; left: 0; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
