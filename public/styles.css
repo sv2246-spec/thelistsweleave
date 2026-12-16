@@ -88,6 +88,9 @@ a { color: inherit; }
   .note-stage { flex-direction: column; gap: .5rem; }
   .note-tool { display: block; width: auto; height: clamp(160px, 42vw, 300px); max-height: none; transform: rotate(90deg); }
 }
+@media (min-width: 761px) and (max-width: 1200px) {
+  .note-tool { display: none; }
+}
 .archive-note { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; container-type: inline-size; }
 .archive-note[data-style="notepad"], .archive-note[data-style="notebook-page"] { aspect-ratio: 750 / 840; }
 .archive-note[data-style="paper-napkin"] { aspect-ratio: 3 / 2; }
