@@ -22,9 +22,13 @@
       <h1 class="visually-hidden">Archive</h1>
       <section class="community-archive" aria-label="Community archive">
         <p class="archive-status" id="archive-status" role="status" aria-live="polite">Loading lists…</p>
-        <div class="archive-grid" id="community-notes"></div>
+        <div class="archive-pile" id="community-notes"></div>
       </section>
     </main>
+    <dialog class="note-dialog" id="note-dialog" aria-label="Selected archive note">
+      <button class="note-dialog-close" id="close-note" type="button">CLOSE <span aria-hidden="true">&times;</span></button>
+      <div class="note-dialog-content" id="selected-note"></div>
+    </dialog>
     <script src="/archive.js" defer></script>
   </body>
 </html>

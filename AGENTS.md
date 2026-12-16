@@ -35,7 +35,7 @@ Contribute Page: Contains a notepad and pencil. Next to the notepad the page hos
 
 The notepad has an editable section "title", and below an editable section "Leave your list here". 
 
-The "Explore" page populates submitted notes keeping the selected user styles in a grid format with 3 columns. 
+The "Explore" page piles submitted notes with their selected styles. Newer notes layer above older notes; selecting a note opens a readable dialog that can be closed to choose another.
 
 Submitted notes are stored in the web application database. Selected note style and color are kept. 
 
