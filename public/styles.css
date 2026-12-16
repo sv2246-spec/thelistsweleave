@@ -33,11 +33,9 @@ a { color: inherit; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
 .site-header, .site-nav a, .outline-button, .editor-status, .word-counter, .archive-status { font-family: "Redaction 35", serif; font-weight: 400; }
-.formatting-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.formatting-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 .format-button { aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; text-align: center; font-size: clamp(1.25rem, 2vw, 2rem); }
 .format-button[aria-pressed="true"] { color: #fff; background: #080808; }
-#bold-text { font-weight: 700; font-synthesis: weight; }
-#italic-text { font-style: italic; font-synthesis: style; }
 .alignment-icon { width: 58%; display: grid; gap: 3px; }
 .alignment-icon span { display: block; height: 2px; background: currentColor; }
 .alignment-icon span:nth-child(1) { width: 100%; }

@@ -25,8 +25,6 @@ const paperImage = preview.querySelector(".note-paper");
 const toolImage = document.querySelector(".note-tool");
 const styleButton = document.querySelector("#choose-style");
 const colorButton = document.querySelector("#choose-color");
-const boldButton = document.querySelector("#bold-text");
-const italicButton = document.querySelector("#italic-text");
 const bulletButton = document.querySelector("#bullet-style");
 const bulletIcon = document.querySelector("#bullet-icon");
 const alignmentButton = document.querySelector("#align-text");
@@ -43,7 +41,6 @@ let toolIndex = 1;
 let bulletIndex = 0;
 let fitFrame = 0;
 let savedSelection = null;
-const activeInlineFormats = { strong: false, em: false };
 
 function editorText() {
   return (bodyInput.innerText || bodyInput.textContent || "").replace(/\r/g, "").replace(/\u00a0/g, " ").trim();
@@ -133,8 +130,6 @@ document.addEventListener("selectionchange", () => {
   if (selection?.rangeCount && selectionIsInEditor(selection.getRangeAt(0))) {
     savedSelection = selection.getRangeAt(0).cloneRange();
     bulletButton.setAttribute("aria-pressed", String(selectedLists(selection.getRangeAt(0)).length > 0));
-    boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
-    italicButton.setAttribute("aria-pressed", String(activeInlineFormats.em));
   }
 });
 
@@ -157,62 +152,6 @@ function requireTextSelection() {
     return null;
   }
   return range;
-}
-
-function toggleInlineFormat(tag) {
-  const range = requireTextSelection();
-  if (!range || range.collapsed) return null;
-
-  const matchingAncestor = (node) => {
-    let element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
-    while (element && element !== bodyInput) {
-      if (element.tagName.toLowerCase() === tag) return element;
-      element = element.parentElement;
-    }
-    return null;
-  };
-
-  const unwrapMatching = (root) => {
-    for (const element of [...root.querySelectorAll(tag)]) {
-      const parent = element.parentNode;
-      while (element.firstChild) parent.insertBefore(element.firstChild, element);
-      element.remove();
-    }
-  };
-
-  const selectedTextNodes = [];
-  const walker = document.createTreeWalker(bodyInput, NodeFilter.SHOW_TEXT);
-  while (walker.nextNode()) {
-    const textNode = walker.currentNode;
-    if (textNode.nodeValue && range.intersectsNode(textNode)) selectedTextNodes.push(textNode);
-  }
-  const removeFormat = selectedTextNodes.length > 0 && selectedTextNodes.every((node) => matchingAncestor(node));
-  const fragment = range.extractContents();
-  let firstInserted;
-  let lastInserted;
-  if (removeFormat) {
-    unwrapMatching(fragment);
-    firstInserted = fragment.firstChild;
-    lastInserted = fragment.lastChild;
-    range.insertNode(fragment);
-  } else {
-    const wrapper = document.createElement(tag);
-    wrapper.append(fragment);
-    firstInserted = wrapper;
-    lastInserted = wrapper;
-    range.insertNode(wrapper);
-  }
-
-  const selection = window.getSelection();
-  selection.removeAllRanges();
-  const updatedRange = document.createRange();
-  if (firstInserted && lastInserted) {
-    updatedRange.setStartBefore(firstInserted);
-    updatedRange.setEndAfter(lastInserted);
-  }
-  selection.addRange(updatedRange);
-  savedSelection = updatedRange.cloneRange();
-  return !removeFormat;
 }
 
 function selectedLists(range) {
@@ -246,69 +185,9 @@ function setAlignmentIndicator(alignment) {
   alignmentButton.setAttribute("aria-label", `Align selected lines ${alignment}`);
 }
 
-for (const button of [boldButton, italicButton, bulletButton, alignmentButton]) {
+for (const button of [bulletButton, alignmentButton]) {
   button.addEventListener("mousedown", (event) => event.preventDefault());
 }
-
-boldButton.addEventListener("click", () => {
-  const range = restoreEditorSelection();
-  if (!range) return;
-  if (range.collapsed) {
-    activeInlineFormats.strong = !activeInlineFormats.strong;
-    boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
-    return;
-  }
-  document.execCommand("bold");
-  const selection = window.getSelection();
-  if (selection?.rangeCount && selectionIsInEditor(selection.getRangeAt(0))) {
-    savedSelection = selection.getRangeAt(0).cloneRange();
-  }
-  activeInlineFormats.strong = document.queryCommandState("bold");
-  boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
-  queueTextFit();
-});
-
-italicButton.addEventListener("click", () => {
-  const range = restoreEditorSelection();
-  if (!range) return;
-  if (range.collapsed) {
-    activeInlineFormats.em = !activeInlineFormats.em;
-    italicButton.setAttribute("aria-pressed", String(activeInlineFormats.em));
-    return;
-  }
-  const isItalic = toggleInlineFormat("em");
-  if (isItalic === null) return;
-  activeInlineFormats.em = isItalic;
-  italicButton.setAttribute("aria-pressed", String(isItalic));
-  queueTextFit();
-});
-
-bodyInput.addEventListener("beforeinput", (event) => {
-  if (event.inputType !== "insertText" || !event.data || (!activeInlineFormats.strong && !activeInlineFormats.em)) return;
-  const range = restoreEditorSelection();
-  if (!range || !range.collapsed) return;
-  event.preventDefault();
-  const text = document.createTextNode(event.data);
-  let content = text;
-  if (activeInlineFormats.em) {
-    const italic = document.createElement("em");
-    italic.append(content);
-    content = italic;
-  }
-  if (activeInlineFormats.strong) {
-    const bold = document.createElement("strong");
-    bold.append(content);
-    content = bold;
-  }
-  range.insertNode(content);
-  range.setStartAfter(content);
-  range.collapse(true);
-  const selection = window.getSelection();
-  selection.removeAllRanges();
-  selection.addRange(range);
-  savedSelection = range.cloneRange();
-  updateEditorInput();
-});
 
 bulletButton.addEventListener("click", () => {
   const range = requireTextSelection();
@@ -450,14 +329,10 @@ submitButton.addEventListener("click", async () => {
     bodyInput.replaceChildren();
     bodyInput.removeAttribute("data-align");
     savedSelection = null;
-    activeInlineFormats.strong = false;
-    activeInlineFormats.em = false;
     updateWordCount();
     bulletIndex = 0;
     updateBulletButton();
     setAlignmentIndicator("left");
-    boldButton.setAttribute("aria-pressed", "false");
-    italicButton.setAttribute("aria-pressed", "false");
     queueTextFit();
     status.textContent = "Your list has been saved. Visit the Archive to see it.";
   } catch (error) {
