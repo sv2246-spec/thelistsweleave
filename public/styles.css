@@ -8,13 +8,19 @@ a { color: inherit; }
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 4vw, 4.5rem); }
 .site-nav a { padding: .35rem .8rem; border: 3px solid transparent; border-radius: 14px; }
 .site-nav a.current { border-color: #080808; }
-.home-hero { min-height: calc(100vh - 108px); min-height: calc(100svh - 108px); display: flex; align-items: center; justify-content: center; padding: 2rem var(--page-gutter) 4rem; }
-.home-hero-copy { max-width: 58rem; text-align: center; font-family: "Redaction 35", serif; font-size: clamp(1.2rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.45; text-transform: uppercase; }
+.home-page { position: relative; min-height: 110vh; min-height: 110svh; overflow-x: hidden; }
+.home-header { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.home-nav a, .home-invitation { position: absolute; display: block; color: inherit; font-family: "Redaction 35", serif; font-size: clamp(1.15rem, 3vw, 3.5rem); font-weight: 400; line-height: 1.15; text-decoration: none; text-transform: uppercase; white-space: nowrap; pointer-events: auto; }
+.home-archive-link { top: 7.5vh; left: 4.5vw; }
+.home-contribute-link { top: 14vh; left: 38vw; }
+.home-wordmark { right: 4.5vw; bottom: 20vh; }
+.home-main { min-height: 100vh; min-height: 100svh; }
+.home-hero { position: absolute; top: 24.5vh; left: 0; width: 100%; }
+.home-hero-copy { width: 100%; font-family: "Redaction 35", serif; font-size: clamp(1.15rem, 3vw, 3.5rem); font-weight: 400; line-height: 1.4; text-align: left; text-transform: uppercase; }
 .home-hero-copy h1, .home-hero-copy p { margin: 0; font-size: inherit; font-weight: 400; }
-.home-hero-copy p { margin-top: 1.5em; }
-.home-cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 8vw 4rem; }
-.home-button { display: block; width: min(92vw, 1080px, calc(100vh - 190px)); }
-.home-button img { display: block; width: 100%; height: auto; }
+.home-hero-copy p { margin-top: 8vh; }
+.home-footer { position: absolute; inset: 0; pointer-events: none; }
+.home-invitation { bottom: 20vh; left: 0; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
@@ -80,7 +86,6 @@ a { color: inherit; }
   .site-nav { width: 100%; justify-content: space-between; gap: .5rem; }
   .wordmark, .site-nav a { font-size: clamp(1.05rem, 5vw, 1.65rem); }
   .site-nav a { padding: .3rem .5rem; border-width: 2px; }
-  .home-hero { min-height: 70vh; min-height: 70svh; padding-top: 2rem; }
   .contribute-main { grid-template-columns: 1fr; gap: 2rem; }
   .editor-controls { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .outline-button { min-height: 66px; padding: .7rem 3.2rem .7rem .7rem; font-size: clamp(.9rem, 3.5vw, 1.2rem); }
@@ -93,8 +98,6 @@ a { color: inherit; }
   .archive-note { min-height: 0; }
 }
 @media (max-width: 480px) {
-  .home-hero { padding-inline: 1rem; }
-  .home-cta { padding-inline: 1rem; }
   .archive-grid { grid-template-columns: 1fr; }
   #community-notes { columns: 1; }
   .note-tool { display: none; }
@@ -106,6 +109,14 @@ a { color: inherit; }
   .site-nav a { width: fit-content; }
   .site-nav a:first-child { align-self: center; }
   .site-nav a:last-child { align-self: flex-end; }
+}
+@media (max-width: 760px) {
+  .home-archive-link { top: 6vh; left: 10vw; }
+  .home-contribute-link { top: 10.5vh; left: 18vw; }
+  .home-wordmark { top: 15vh; right: auto; bottom: auto; left: 0; width: 100%; text-align: center; }
+  .home-hero { top: 24vh; }
+  .home-hero-copy { text-align: justify; text-align-last: justify; }
+  .home-hero-copy p { margin-top: 6vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
