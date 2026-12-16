@@ -180,7 +180,13 @@ function toggleInlineFormat(tag) {
     }
   };
 
-  const removeFormat = Boolean(matchingAncestor(range.startContainer) && matchingAncestor(range.endContainer));
+  const selectedTextNodes = [];
+  const walker = document.createTreeWalker(bodyInput, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const textNode = walker.currentNode;
+    if (textNode.nodeValue && range.intersectsNode(textNode)) selectedTextNodes.push(textNode);
+  }
+  const removeFormat = selectedTextNodes.length > 0 && selectedTextNodes.every((node) => matchingAncestor(node));
   const fragment = range.extractContents();
   let firstInserted;
   let lastInserted;
