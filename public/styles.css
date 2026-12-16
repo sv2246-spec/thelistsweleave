@@ -8,7 +8,8 @@ a { color: inherit; }
 .site-nav { display: flex; align-items: center; gap: clamp(1rem, 4vw, 4.5rem); }
 .site-nav a { padding: .35rem .8rem; border: 3px solid transparent; border-radius: 14px; }
 .site-nav a.current { border-color: #080808; }
-.home-page { position: relative; min-height: 110vh; min-height: 110svh; overflow-x: hidden; }
+.home-page { overflow-x: hidden; }
+.home-first-screen { position: relative; min-height: 110vh; min-height: 110svh; }
 .home-header { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .home-nav a, .home-invitation { position: absolute; display: block; color: inherit; font-family: "Redaction 35", serif; font-size: clamp(1.15rem, 3vw, 3.5rem); font-weight: 400; line-height: 1.15; text-decoration: none; text-transform: uppercase; white-space: nowrap; pointer-events: auto; }
 .home-archive-link { top: 7.5vh; left: 4.5vw; }
@@ -21,6 +22,9 @@ a { color: inherit; }
 .home-hero-copy p { margin-top: 8vh; }
 .home-footer { position: absolute; inset: 0; pointer-events: none; }
 .home-invitation { bottom: 16vh; left: 0; }
+.home-notepad-section { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 2rem 7vw; }
+.home-notepad-link { display: block; width: min(86vw, 760px); }
+.home-notepad-link img { display: block; width: 100%; height: auto; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
