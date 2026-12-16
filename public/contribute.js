@@ -132,6 +132,7 @@ document.addEventListener("selectionchange", () => {
   const selection = window.getSelection();
   if (selection?.rangeCount && selectionIsInEditor(selection.getRangeAt(0))) {
     savedSelection = selection.getRangeAt(0).cloneRange();
+    bulletButton.setAttribute("aria-pressed", String(selectedLists(selection.getRangeAt(0)).length > 0));
     boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
     italicButton.setAttribute("aria-pressed", String(activeInlineFormats.em));
   }
@@ -306,8 +307,16 @@ bulletButton.addEventListener("click", () => {
   const existingLists = selectedLists(range);
   if (existingLists.length) {
     const current = existingLists[0].dataset.bullet || "bullet";
-    bulletIndex = (bulletStyles.findIndex((style) => style.id === current) + 1) % bulletStyles.length;
-    for (const list of existingLists) list.dataset.bullet = bulletStyles[bulletIndex].id;
+    if (current === "check") {
+      document.execCommand("insertUnorderedList");
+      bulletButton.setAttribute("aria-pressed", "false");
+      status.textContent = "List markers removed from the selected lines.";
+    } else {
+      bulletIndex = (bulletStyles.findIndex((style) => style.id === current) + 1) % bulletStyles.length;
+      for (const list of existingLists) list.dataset.bullet = bulletStyles[bulletIndex].id;
+      bulletButton.setAttribute("aria-pressed", "true");
+      status.textContent = "List marker updated.";
+    }
   } else {
     const style = bulletStyles[bulletIndex];
     document.execCommand("insertUnorderedList");
@@ -319,10 +328,11 @@ bulletButton.addEventListener("click", () => {
       return;
     }
     list.dataset.bullet = style.id;
+    bulletButton.setAttribute("aria-pressed", "true");
     bulletIndex = (bulletIndex + 1) % bulletStyles.length;
+    status.textContent = "List marker applied.";
   }
   updateBulletButton();
-  status.textContent = "List marker applied.";
   updateWordCount();
   queueTextFit();
 });
