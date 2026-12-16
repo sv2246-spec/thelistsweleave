@@ -77,7 +77,7 @@ a { color: inherit; }
 .community-archive { margin-top: 3rem; }
 .archive-status { margin: .75rem 0 1.25rem; font-size: .95rem; }
 .archive-status[hidden] { display: none; }
-.community-archive h2 { font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 400; }
+.community-archive h2 { font-size: clamp(1.3rem, 2vw, 2rem); font-weight: 400; text-transform: uppercase; }
 .archive-note[data-tool="pencil"] .archive-note-copy { color: #202020; font-family: 'Patrick Hand', cursive; }
 .archive-note[data-tool="pen"] .archive-note-copy { color: #176b86; font-family: 'Atkinson Hyperlegible', sans-serif; }
 .archive-note[data-tool="marker"] .archive-note-copy { color: #b5221e; font-family: 'Permanent Marker', cursive; }
