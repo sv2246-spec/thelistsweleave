@@ -28,6 +28,7 @@ a { color: inherit; }
 .contribute-main { min-height: calc(100vh - 108px); display: grid; grid-template-columns: minmax(250px, 32%) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 4vw, 4rem); padding: 1.5rem var(--page-gutter) 4rem; }
 .editor-controls { display: grid; gap: clamp(2rem, 5vw, 5rem); align-content: center; }
 .outline-button { min-height: 92px; width: 100%; position: relative; border: 3px solid #080808; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-size: clamp(1.25rem, 2vw, 2rem); text-align: left; padding: 1rem 4.5rem 1rem 1.25rem; }
+.site-header, .site-nav a, .outline-button, .editor-status, .word-counter, .archive-status, .community-archive h2 { font-family: "Redaction 35", serif; font-weight: 400; }
 .button-cursor { position: absolute; top: 50%; right: 1.25rem; transform: translateY(-50%); font-family: sans-serif; font-size: 1.8em; line-height: 1; }
 .submit-button { min-height: 64px; text-align: center; font-size: 1.2rem; }
 .editor-status, .word-counter { margin: 0; font-size: .95rem; }
