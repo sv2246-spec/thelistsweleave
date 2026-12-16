@@ -13,6 +13,7 @@ const archiveStatus = document.querySelector("#archive-status");
 const archiveMain = document.querySelector(".archive-main");
 const measureCanvas = document.createElement("canvas");
 const measureContext = measureCanvas.getContext("2d");
+const formattedTags = new Set(["strong", "b", "em", "i", "br", "div", "p", "ul", "li"]);
 let fitFrame = 0;
 
 function fitTextElement(element) {
@@ -36,7 +37,43 @@ function fitTextElement(element) {
 
 function fitArchiveNote(card) {
   fitTextElement(card.querySelector(".archive-note-copy h2"));
-  fitTextElement(card.querySelector(".archive-note-copy p"));
+  fitTextElement(card.querySelector(".archive-note-body"));
+}
+
+function appendFormattedContent(source, target) {
+  if (source.nodeType === Node.TEXT_NODE) {
+    target.append(document.createTextNode(source.nodeValue || ""));
+    return;
+  }
+  if (source.nodeType !== Node.ELEMENT_NODE) return;
+
+  const tag = source.tagName.toLowerCase();
+  if (!formattedTags.has(tag)) {
+    for (const child of source.childNodes) appendFormattedContent(child, target);
+    return;
+  }
+
+  const canonicalTag = tag === "b" ? "strong" : tag === "i" ? "em" : tag === "p" ? "div" : tag;
+  const element = document.createElement(canonicalTag);
+  if (canonicalTag === "div" || canonicalTag === "li") {
+    const align = ["left", "center", "right"].includes(source.dataset.align) ? source.dataset.align : "left";
+    element.dataset.align = align;
+  }
+  if (canonicalTag === "ul") {
+    const bullet = ["bullet", "arrow", "check"].includes(source.dataset.bullet) ? source.dataset.bullet : "bullet";
+    element.dataset.bullet = bullet;
+  }
+  target.append(element);
+  for (const child of source.childNodes) appendFormattedContent(child, element);
+}
+
+function renderFormattedBody(body, note) {
+  if (typeof note.bodyHtml !== "string" || !note.bodyHtml) {
+    body.textContent = typeof note.body === "string" ? note.body : "";
+    return;
+  }
+  const parsed = new DOMParser().parseFromString(note.bodyHtml, "text/html");
+  for (const child of parsed.body.childNodes) appendFormattedContent(child, body);
 }
 
 function fitAllArchiveNotes() {
@@ -70,8 +107,9 @@ function renderNote(note) {
   copy.className = "archive-note-copy";
   const title = document.createElement("h2");
   title.textContent = typeof note.title === "string" ? note.title : "";
-  const body = document.createElement("p");
-  body.textContent = typeof note.body === "string" ? note.body : "";
+  const body = document.createElement("div");
+  body.className = "archive-note-body";
+  renderFormattedBody(body, note);
   copy.append(title, body);
   card.append(image, copy);
 

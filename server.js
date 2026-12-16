@@ -30,7 +30,7 @@ function getPool() {
   return pool;
 }
 
-app.use(express.json({ limit: "16kb", strict: true }));
+app.use(express.json({ limit: "64kb", strict: true }));
 app.use(express.static(path.join(__dirname, "public")));
 
 async function ensureDatabase(req, res, next) {
@@ -89,15 +89,120 @@ function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function decodeHtmlText(value) {
+  return value.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|#39);/gi, (entity, code) => {
+    const lowered = code.toLowerCase();
+    if (lowered === "amp") return "&";
+    if (lowered === "lt") return "<";
+    if (lowered === "gt") return ">";
+    if (lowered === "quot") return '"';
+    if (lowered === "apos" || lowered === "#39") return "'";
+    const numeric = lowered.startsWith("#x") ? parseInt(lowered.slice(2), 16) : Number(lowered.slice(1));
+    try {
+      return Number.isInteger(numeric) && numeric > 0 && numeric <= 0x10ffff ? String.fromCodePoint(numeric) : entity;
+    } catch {
+      return entity;
+    }
+  });
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function sanitizeRichBody(markup) {
+  const tags = [];
+  const html = [];
+  let text = "";
+  const tokens = markup.match(/<[^>]*>|[^<]+|</g) || [];
+
+  function addLineBreak() {
+    if (text && !text.endsWith("\n")) text += "\n";
+  }
+
+  function closeTopTag() {
+    const tag = tags.pop();
+    if (!tag) return;
+    html.push(`</${tag}>`);
+    if (tag === "div" || tag === "li") addLineBreak();
+  }
+
+  for (const token of tokens) {
+    if (!token.startsWith("<") || token === "<") {
+      const value = decodeHtmlText(token);
+      html.push(escapeHtml(value));
+      text += value;
+      continue;
+    }
+
+    const match = token.match(/^<\s*(\/?)\s*([a-z]+)([^>]*)>$/i);
+    if (!match) continue;
+    const closing = Boolean(match[1]);
+    const sourceTag = match[2].toLowerCase();
+    const attributes = match[3];
+    const tag = sourceTag === "b" ? "strong" : sourceTag === "i" ? "em" : sourceTag === "p" ? "div" : sourceTag;
+
+    if (closing) {
+      if (tag === "br") continue;
+      const index = tags.lastIndexOf(tag);
+      if (index < 0) continue;
+      while (tags.length > index) closeTopTag();
+      continue;
+    }
+
+    if (tag === "br") {
+      html.push("<br>");
+      text += "\n";
+      continue;
+    }
+    if (["strong", "em", "li"].includes(tag)) {
+      if (tag === "li") {
+        addLineBreak();
+        const align = attributes.match(/\bdata-align\s*=\s*["'](left|center|right)["']/i)?.[1]?.toLowerCase();
+        html.push(align ? `<li data-align="${align}">` : "<li>");
+      } else {
+        html.push(`<${tag}>`);
+      }
+      tags.push(tag);
+      continue;
+    }
+    if (tag === "div") {
+      if (text) addLineBreak();
+      const align = attributes.match(/\bdata-align\s*=\s*["'](left|center|right)["']/i)?.[1]?.toLowerCase() || "left";
+      html.push(`<div data-align="${align}">`);
+      tags.push(tag);
+      continue;
+    }
+    if (tag === "ul") {
+      const bullet = attributes.match(/\bdata-bullet\s*=\s*["'](bullet|arrow|check)["']/i)?.[1]?.toLowerCase() || "bullet";
+      html.push(`<ul data-bullet="${bullet}">`);
+      tags.push(tag);
+    }
+  }
+
+  while (tags.length) closeTopTag();
+  return { html: html.join(""), text: text.replace(/\n+$/g, "") };
+}
+
 function parseNote(payload) {
   if (!isRecord(payload)) return { error: "Submit a valid list." };
   if (payload.title !== undefined && typeof payload.title !== "string") return { error: "Title must be text." };
   if (typeof payload.body !== "string") return { error: "List text is required." };
+  if (payload.bodyHtml !== undefined && typeof payload.bodyHtml !== "string") return { error: "Formatted list text must be text." };
   if (payload.style !== undefined && typeof payload.style !== "string") return { error: "Choose a valid note style." };
   if (payload.tool !== undefined && typeof payload.tool !== "string") return { error: "Choose a valid writing utensil." };
 
   const title = (payload.title || "").trim();
-  const body = payload.body.trim();
+  let body = payload.body.trim();
+  let bodyHtml = "";
+  if (typeof payload.bodyHtml === "string") {
+    if (payload.bodyHtml.length > 48000) return { error: "Formatted list text is too long." };
+    const sanitized = sanitizeRichBody(payload.bodyHtml);
+    bodyHtml = sanitized.html;
+    body = sanitized.text.trim();
+  }
   const style = payload.style || "notepad";
   const tool = payload.tool || "pen";
   if (title.includes("\u0000") || body.includes("\u0000")) return { error: "Text cannot contain null characters." };
@@ -107,13 +212,13 @@ function parseNote(payload) {
   if (countWords(body) > 150) return { error: "Lists can contain up to 150 words." };
   if (!allowedStyles.has(style)) return { error: "Choose a valid note style." };
   if (!allowedTools.has(tool)) return { error: "Choose a valid writing utensil." };
-  return { value: { title, body, style, tool } };
+  return { value: { title, body, bodyHtml, style, tool } };
 }
 
 app.get("/api/notes", async (req, res, next) => {
   try {
     const result = await getPool().query(
-      `SELECT id, title, body, style, tool, created_at AS "createdAt"
+      `SELECT id, title, body, body_html AS "bodyHtml", style, tool, created_at AS "createdAt"
        FROM notes
        ORDER BY created_at DESC
        LIMIT 500`
@@ -129,12 +234,12 @@ app.post("/api/notes", limitSubmissions, async (req, res, next) => {
   if (parsed.error) return res.status(400).json({ error: parsed.error });
 
   try {
-    const { title, body, style, tool } = parsed.value;
+    const { title, body, bodyHtml, style, tool } = parsed.value;
     const result = await getPool().query(
-      `INSERT INTO notes (id, title, body, style, tool)
-       VALUES ($1, $2, $3, $4, $5)
-       RETURNING id, title, body, style, tool, created_at AS "createdAt"`,
-      [randomUUID(), title, body, style, tool]
+      `INSERT INTO notes (id, title, body, body_html, style, tool)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING id, title, body, body_html AS "bodyHtml", style, tool, created_at AS "createdAt"`,
+      [randomUUID(), title, body, bodyHtml, style, tool]
     );
     res.status(201).json({ note: result.rows[0] });
   } catch (error) {
@@ -162,8 +267,10 @@ async function initializeDatabase() {
       body TEXT NOT NULL,
       style TEXT NOT NULL CHECK (style IN ('sticky-note', 'notepad', 'crumpled-page', 'notebook-page', 'paper-napkin')),
       tool TEXT NOT NULL CHECK (tool IN ('pencil', 'pen', 'marker')),
+      body_html TEXT NOT NULL DEFAULT '',
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE notes ADD COLUMN IF NOT EXISTS body_html TEXT NOT NULL DEFAULT '';
     CREATE INDEX IF NOT EXISTS notes_created_at_idx ON notes (created_at DESC);
   `);
 }
