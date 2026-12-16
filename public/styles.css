@@ -149,6 +149,7 @@ a { color: inherit; }
   .home-hero { top: 24vh; }
   .home-hero-copy { text-align: justify; text-align-last: justify; }
   .home-hero-copy p { margin-top: 6vh; }
+  .home-invitation { bottom: 18vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
