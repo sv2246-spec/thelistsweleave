@@ -1,22 +1,45 @@
 "use strict";
 
 const hero = document.querySelector("#project-intro");
+const firstScreen = document.querySelector(".home-first-screen");
+const header = document.querySelector(".home-header");
+const navLinks = [...header.querySelectorAll(".home-nav a")];
+const invitation = document.querySelector(".home-invitation");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let fadeFrame = 0;
 
-function updateHeroFade() {
+function updateHomeScroll() {
   cancelAnimationFrame(fadeFrame);
   fadeFrame = requestAnimationFrame(() => {
-    if (reduceMotion.matches) {
-      hero.style.opacity = "1";
-      return;
+    const shouldStick = window.scrollY > 8;
+    if (header.classList.contains("is-scrolled") !== shouldStick) {
+      const startPositions = new Map(navLinks.map((link) => [link, link.getBoundingClientRect()]));
+      header.classList.toggle("is-scrolled", shouldStick);
+
+      if (!reduceMotion.matches) {
+        for (const link of navLinks) {
+          const start = startPositions.get(link);
+          const end = link.getBoundingClientRect();
+          link.animate(
+            [
+              { transform: `translate(${start.left - end.left}px, ${start.top - end.top}px)` },
+              { transform: "translate(0, 0)" }
+            ],
+            { duration: 650, easing: "ease-out" }
+          );
+        }
+      }
     }
-    const fadeDistance = Math.max(hero.offsetHeight * 0.75, 1);
-    hero.style.opacity = String(Math.max(0, 1 - window.scrollY / fadeDistance));
+
+    const fadeDistance = Math.max(firstScreen.offsetHeight * 0.72, 1);
+    const opacity = reduceMotion.matches ? 1 : Math.max(0, 1 - window.scrollY / fadeDistance);
+    hero.style.opacity = String(opacity);
+    invitation.style.opacity = String(opacity);
+    invitation.style.pointerEvents = opacity > 0.05 ? "auto" : "none";
   });
 }
 
-window.addEventListener("scroll", updateHeroFade, { passive: true });
-window.addEventListener("resize", updateHeroFade);
-reduceMotion.addEventListener("change", updateHeroFade);
-updateHeroFade();
+window.addEventListener("scroll", updateHomeScroll, { passive: true });
+window.addEventListener("resize", updateHomeScroll);
+reduceMotion.addEventListener("change", updateHomeScroll);
+updateHomeScroll();

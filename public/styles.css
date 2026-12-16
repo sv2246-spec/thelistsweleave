@@ -10,7 +10,10 @@ a { color: inherit; }
 .site-nav a.current { border-color: #080808; }
 .home-page { overflow-x: hidden; }
 .home-first-screen { position: relative; min-height: 110vh; min-height: 110svh; }
-.home-header { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.home-header { position: fixed; top: 0; right: 0; left: 0; height: 110vh; height: 110svh; z-index: 1; pointer-events: none; }
+.home-header.is-scrolled { height: auto; }
+.home-header.is-scrolled .home-nav { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.home-header.is-scrolled .home-nav a { position: static; width: auto; text-align: left; }
 .home-nav a, .home-invitation { position: absolute; display: block; color: inherit; font-family: "Redaction 35", serif; font-size: clamp(1.15rem, 3vw, 3.5rem); font-weight: 400; line-height: 1.15; text-decoration: none; text-transform: uppercase; white-space: nowrap; pointer-events: auto; }
 .home-archive-link { top: 7.5vh; left: 4.5vw; }
 .home-contribute-link { top: 14vh; left: 38vw; }
@@ -115,6 +118,7 @@ a { color: inherit; }
   .site-nav a:last-child { align-self: flex-end; }
 }
 @media (max-width: 760px) {
+  .home-header.is-scrolled .home-nav { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; }
   .home-archive-link { top: 6vh; left: 10vw; }
   .home-contribute-link { top: 10.5vh; left: 18vw; }
   .home-wordmark { top: 15vh; right: auto; bottom: auto; left: 0; width: 100%; text-align: center; }
