@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&family=Patrick+Hand&family=Permanent+Marker&family=Redaction:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible&family=Patrick+Hand&family=Permanent+Marker&display=swap');
 :root { color: #080808; background: #fff; font-family: 'Dotcom', Arial, sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --page-gutter: clamp(1.25rem, 4vw, 4.75rem); }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; background: #fff; }
@@ -9,7 +9,7 @@ a { color: inherit; }
 .site-nav a { padding: .35rem .8rem; border: 3px solid transparent; border-radius: 14px; }
 .site-nav a.current { border-color: #080808; }
 .home-hero { min-height: calc(100vh - 108px); min-height: calc(100svh - 108px); display: flex; align-items: center; justify-content: center; padding: 2rem var(--page-gutter) 4rem; }
-.home-hero-copy { max-width: 58rem; text-align: center; font-family: 'Redaction', serif; font-size: clamp(1.2rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.45; text-transform: uppercase; }
+.home-hero-copy { max-width: 58rem; text-align: center; font-family: "Redaction", serif; font-size: clamp(1.2rem, 2.6vw, 2.25rem); font-weight: 400; line-height: 1.45; text-transform: uppercase; }
 .home-hero-copy h1, .home-hero-copy p { margin: 0; font-size: inherit; font-weight: 400; }
 .home-hero-copy p { margin-top: 1.5em; }
 .home-cta { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 8vw 4rem; }
