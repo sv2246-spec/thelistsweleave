@@ -17,11 +17,8 @@ let fitFrame = 0;
 
 function fitTextElement(element) {
   if (!element.textContent.trim()) return;
-  if (!element.dataset.baseFontSize) {
-    element.dataset.baseFontSize = String(parseFloat(getComputedStyle(element).fontSize));
-  }
-
-  const baseSize = Number(element.dataset.baseFontSize);
+  element.style.fontSize = "";
+  const baseSize = parseFloat(getComputedStyle(element).fontSize);
   const minSize = 9;
   const fits = (size) => {
     element.style.fontSize = `${size}px`;
