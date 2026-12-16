@@ -51,12 +51,13 @@ a { color: inherit; }
 .outline-button:focus-visible, .note-title:focus-visible, .note-body:focus-visible { outline: 3px solid #176b86; outline-offset: 4px; }
 .note-stage { min-width: 0; display: flex; align-items: center; justify-content: center; gap: clamp(.75rem, 1vw, 1.25rem); }
 .note-preview { position: relative; width: min(100%, 680px); container-type: inline-size; }
+.note-preview[data-style="notebook-page"] { width: min(100%, 520px); }
 .note-paper { width: 100%; display: block; }
 .note-fields { position: absolute; inset: 10%; display: flex; flex-direction: column; gap: .8rem; }
 .note-preview[data-style="sticky-note"] .note-fields { inset: 22% 13% 14%; }
 .note-preview[data-style="notepad"] .note-fields { inset: 22% 24% 11% 29%; gap: clamp(.85rem, 3.8cqw, 1.75rem); }
 .note-preview[data-style="crumpled-page"] .note-fields { inset: 5% 10% 10% 20%; gap: clamp(.85rem, 4.4cqw, 1.75rem); }
-.note-preview[data-style="notebook-page"] .note-fields { inset: 14% 35%; }
+.note-preview[data-style="notebook-page"] .note-fields { inset: 14% 30%; }
 .note-preview[data-style="paper-napkin"] .note-fields { inset: 12%; }
 .note-title, .note-body { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; font-size: clamp(.85rem, 1.2vw, 1.2rem); }
 .note-title { flex: 0 0 10%; }
