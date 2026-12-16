@@ -85,7 +85,7 @@ a { color: inherit; }
 @media (max-width: 1200px) {
   #community-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .note-stage { flex-direction: column; gap: .5rem; }
-  .note-tool { display: block; width: clamp(160px, 42vw, 300px); height: auto; max-height: none; transform: rotate(90deg); }
+  .note-tool { display: block; width: auto; height: clamp(160px, 42vw, 300px); max-height: none; transform: rotate(90deg); }
 }
 .archive-note { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; container-type: inline-size; }
 .archive-note[data-style="notepad"], .archive-note[data-style="notebook-page"] { aspect-ratio: 750 / 840; }
