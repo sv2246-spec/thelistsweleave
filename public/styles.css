@@ -127,6 +127,7 @@ a { color: inherit; }
   .button-cursor { right: .7rem; }
   .submit-button { grid-column: 1 / -1; }
   .note-fields { gap: .5rem; }
+  .note-tool { transform: none; }
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   #community-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .archive-note { min-height: 0; }
