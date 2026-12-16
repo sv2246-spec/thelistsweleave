@@ -73,7 +73,7 @@ a { color: inherit; }
 .note-body li::before, .archive-note-body li::before { content: "•"; position: absolute; left: -1.15em; }
 .note-body ul[data-bullet="arrow"] > li::before, .archive-note-body ul[data-bullet="arrow"] > li::before { content: "→"; }
 .note-body ul[data-bullet="check"] > li::before, .archive-note-body ul[data-bullet="check"] > li::before { content: "✓"; }
-.note-body strong, .archive-note-body strong { font-synthesis: weight; }
+.note-body strong, .archive-note-body strong { font-weight: 700; font-synthesis: weight; }
 .note-body em, .archive-note-body em { font-synthesis: style; }
 .note-body[data-align="center"], .note-body [data-align="center"], .archive-note-body [data-align="center"] { text-align: center; }
 .note-body[data-align="right"], .note-body [data-align="right"], .archive-note-body [data-align="right"] { text-align: right; }

@@ -258,10 +258,13 @@ boldButton.addEventListener("click", () => {
     boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
     return;
   }
-  const isBold = toggleInlineFormat("strong");
-  if (isBold === null) return;
-  activeInlineFormats.strong = isBold;
-  boldButton.setAttribute("aria-pressed", String(isBold));
+  document.execCommand("bold");
+  const selection = window.getSelection();
+  if (selection?.rangeCount && selectionIsInEditor(selection.getRangeAt(0))) {
+    savedSelection = selection.getRangeAt(0).cloneRange();
+  }
+  activeInlineFormats.strong = document.queryCommandState("bold");
+  boldButton.setAttribute("aria-pressed", String(activeInlineFormats.strong));
   queueTextFit();
 });
 
