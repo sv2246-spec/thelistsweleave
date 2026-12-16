@@ -133,7 +133,7 @@ a { color: inherit; }
   .archive-note { min-height: 0; }
 }
 @media (max-width: 480px) {
-  .home-hero-copy { font-size: clamp(1.25rem, 4.7vw, 1.35rem); }
+  .home-hero-copy { font-size: clamp(1.25rem, 4.7vw, 1.35rem); text-align: left; text-align-last: left; }
   .archive-grid { grid-template-columns: 1fr; }
   #community-notes { grid-template-columns: 1fr; }
 }
