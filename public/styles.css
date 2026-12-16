@@ -142,6 +142,10 @@ a { color: inherit; }
   .note-fields { gap: .5rem; }
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .archive-note { min-height: 0; }
+  .archive-note-expanded .archive-note-copy { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .archive-note-expanded .archive-note-copy:focus-visible { outline: 2px solid #176b86; outline-offset: 2px; }
+  .archive-note-expanded .archive-note-copy h2 { overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+  .archive-note-expanded .archive-note-body { overflow: visible; }
 }
 @media (max-width: 480px) {
   .home-hero-copy { font-size: clamp(1.25rem, 4.7vw, 1.35rem); text-align: left; text-align-last: left; }

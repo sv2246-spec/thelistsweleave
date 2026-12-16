@@ -48,6 +48,21 @@ function fitArchiveNote(card) {
   const expanded = card.classList.contains("archive-note-expanded");
   fitTextElement(title, expanded ? Number(title.dataset.submittedFontSize) : null);
   fitTextElement(body, expanded ? Number(body.dataset.submittedFontSize) : null);
+
+  if (expanded) {
+    const copy = card.querySelector(".archive-note-copy");
+    const isSmallScreen = window.matchMedia("(max-width: 760px)").matches;
+    const overflows = copy.scrollHeight > copy.clientHeight + 1 || copy.scrollWidth > copy.clientWidth + 1;
+    if (isSmallScreen && overflows) {
+      copy.tabIndex = 0;
+      copy.setAttribute("role", "region");
+      copy.setAttribute("aria-label", "Scrollable note text");
+    } else {
+      copy.removeAttribute("tabindex");
+      copy.removeAttribute("role");
+      copy.removeAttribute("aria-label");
+    }
+  }
 }
 
 function appendFormattedContent(source, target) {
