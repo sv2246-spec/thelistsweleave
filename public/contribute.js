@@ -306,10 +306,13 @@ submitButton.addEventListener("click", async () => {
     return;
   }
 
+  fitTextToNote();
   const note = {
     title: titleInput.value.trim(),
     body,
     bodyHtml: serializeEditor(),
+    titleFontSize: Number.parseFloat(getComputedStyle(titleInput).fontSize),
+    bodyFontSize: Number.parseFloat(getComputedStyle(bodyInput).fontSize),
     style: paperStyles[styleIndex].id,
     tool: writingTools[toolIndex].id
   };

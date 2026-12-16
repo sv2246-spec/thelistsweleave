@@ -19,7 +19,7 @@ Do not commit `.env` files or `node_modules`. Set secrets in the local process e
 ## API
 
 - `GET /api/notes` returns the newest 500 notes.
-- `POST /api/notes` creates a note with `title`, `body`, `style`, and `tool` fields; optional `bodyHtml` stores sanitized text formatting.
+- `POST /api/notes` creates a note with `title`, `body`, `style`, and `tool` fields; optional `bodyHtml` stores sanitized text formatting, and `titleFontSize` / `bodyFontSize` preserve the editor's fitted sizes for full-size archive viewing.
 
 Titles are limited to 80 characters. List text is required and limited to 3,000 characters and 150 words. Note styles and writing tools are validated against the available choices on the server. The app rate-limits submissions per client IP; these in-memory limits reset when the process restarts.
 

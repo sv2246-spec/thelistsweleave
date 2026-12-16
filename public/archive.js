@@ -22,10 +22,11 @@ let layoutFrame = 0;
 let archiveNotes = [];
 let noteCards = [];
 
-function fitTextElement(element) {
+function fitTextElement(element, preferredBaseSize = null) {
   if (!element.textContent.trim()) return;
   element.style.fontSize = "";
-  const baseSize = parseFloat(getComputedStyle(element).fontSize);
+  const cssBaseSize = parseFloat(getComputedStyle(element).fontSize);
+  const baseSize = Number.isFinite(preferredBaseSize) && preferredBaseSize > 0 ? preferredBaseSize : cssBaseSize;
   const minSize = 9;
   const fits = (size) => {
     element.style.fontSize = `${size}px`;
@@ -42,8 +43,11 @@ function fitTextElement(element) {
 }
 
 function fitArchiveNote(card) {
-  fitTextElement(card.querySelector(".archive-note-copy h2"));
-  fitTextElement(card.querySelector(".archive-note-body"));
+  const title = card.querySelector(".archive-note-copy h2");
+  const body = card.querySelector(".archive-note-body");
+  const expanded = card.classList.contains("archive-note-expanded");
+  fitTextElement(title, expanded ? Number(title.dataset.submittedFontSize) : null);
+  fitTextElement(body, expanded ? Number(body.dataset.submittedFontSize) : null);
 }
 
 function appendFormattedContent(source, target) {
@@ -201,8 +205,14 @@ function renderNote(note, index, total) {
   copy.className = "archive-note-copy";
   const title = document.createElement("h2");
   title.textContent = typeof note.title === "string" ? note.title : "";
+  if (typeof note.titleFontSize === "number" && Number.isFinite(note.titleFontSize) && note.titleFontSize > 0) {
+    title.dataset.submittedFontSize = String(note.titleFontSize);
+  }
   const body = document.createElement("div");
   body.className = "archive-note-body";
+  if (typeof note.bodyFontSize === "number" && Number.isFinite(note.bodyFontSize) && note.bodyFontSize > 0) {
+    body.dataset.submittedFontSize = String(note.bodyFontSize);
+  }
   renderFormattedBody(body, note);
   copy.append(title, body);
   card.append(image, copy);

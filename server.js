@@ -193,6 +193,11 @@ function parseNote(payload) {
   if (payload.bodyHtml !== undefined && typeof payload.bodyHtml !== "string") return { error: "Formatted list text must be text." };
   if (payload.style !== undefined && typeof payload.style !== "string") return { error: "Choose a valid note style." };
   if (payload.tool !== undefined && typeof payload.tool !== "string") return { error: "Choose a valid writing utensil." };
+  for (const field of ["titleFontSize", "bodyFontSize"]) {
+    if (payload[field] !== undefined && (typeof payload[field] !== "number" || !Number.isFinite(payload[field]) || payload[field] < 6 || payload[field] > 48)) {
+      return { error: "Text size must be between 6 and 48 pixels." };
+    }
+  }
 
   const title = (payload.title || "").trim();
   let body = payload.body.trim();
@@ -212,13 +217,25 @@ function parseNote(payload) {
   if (countWords(body) > 150) return { error: "Lists can contain up to 150 words." };
   if (!allowedStyles.has(style)) return { error: "Choose a valid note style." };
   if (!allowedTools.has(tool)) return { error: "Choose a valid writing utensil." };
-  return { value: { title, body, bodyHtml, style, tool } };
+  return {
+    value: {
+      title,
+      body,
+      bodyHtml,
+      style,
+      tool,
+      titleFontSize: payload.titleFontSize ?? null,
+      bodyFontSize: payload.bodyFontSize ?? null
+    }
+  };
 }
 
 app.get("/api/notes", async (req, res, next) => {
   try {
     const result = await getPool().query(
-      `SELECT id, title, body, body_html AS "bodyHtml", style, tool, created_at AS "createdAt"
+      `SELECT id, title, body, body_html AS "bodyHtml", style, tool,
+              title_font_size AS "titleFontSize", body_font_size AS "bodyFontSize",
+              created_at AS "createdAt"
        FROM notes
        ORDER BY created_at DESC
        LIMIT 500`
@@ -234,12 +251,14 @@ app.post("/api/notes", limitSubmissions, async (req, res, next) => {
   if (parsed.error) return res.status(400).json({ error: parsed.error });
 
   try {
-    const { title, body, bodyHtml, style, tool } = parsed.value;
+    const { title, body, bodyHtml, style, tool, titleFontSize, bodyFontSize } = parsed.value;
     const result = await getPool().query(
-      `INSERT INTO notes (id, title, body, body_html, style, tool)
-       VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING id, title, body, body_html AS "bodyHtml", style, tool, created_at AS "createdAt"`,
-      [randomUUID(), title, body, bodyHtml, style, tool]
+      `INSERT INTO notes (id, title, body, body_html, style, tool, title_font_size, body_font_size)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       RETURNING id, title, body, body_html AS "bodyHtml", style, tool,
+                 title_font_size AS "titleFontSize", body_font_size AS "bodyFontSize",
+                 created_at AS "createdAt"`,
+      [randomUUID(), title, body, bodyHtml, style, tool, titleFontSize, bodyFontSize]
     );
     res.status(201).json({ note: result.rows[0] });
   } catch (error) {
@@ -271,6 +290,8 @@ async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
     ALTER TABLE notes ADD COLUMN IF NOT EXISTS body_html TEXT NOT NULL DEFAULT '';
+    ALTER TABLE notes ADD COLUMN IF NOT EXISTS title_font_size REAL;
+    ALTER TABLE notes ADD COLUMN IF NOT EXISTS body_font_size REAL;
     CREATE INDEX IF NOT EXISTS notes_created_at_idx ON notes (created_at DESC);
   `);
 }
