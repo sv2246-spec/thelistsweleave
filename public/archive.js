@@ -279,6 +279,10 @@ async function loadNotes() {
     archiveNotes = notes;
     noteCards = [];
     notes.forEach((note, index) => renderNote(note, index, notes.length));
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      container.classList.add("is-grid");
+      viewToggle.hidden = true;
+    }
     archiveStatus.hidden = true;
     queuePileLayout();
   } catch {

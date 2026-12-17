@@ -97,3 +97,12 @@ a { color: inherit; }
   .site-nav a:first-child { align-self: center; }
   .site-nav a:last-child { align-self: flex-end; }
 }
+
+@media (pointer: coarse) {
+  #community-notes.is-grid { gap: 24px; }
+  #community-notes.is-grid .archive-note,
+  #community-notes.is-grid .archive-note:hover,
+  #community-notes.is-grid .archive-note:focus-visible { transform: none; }
+  #community-notes.is-grid .archive-note:hover { filter: drop-shadow(0 5px 7px rgb(0 0 0 / .3)); }
+  #community-notes.is-grid .archive-note:focus-visible { filter: drop-shadow(0 5px 7px rgb(0 0 0 / .3)); }
+}
