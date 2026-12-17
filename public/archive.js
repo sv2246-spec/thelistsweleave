@@ -29,18 +29,25 @@ function fitTextElement(element, preferredBaseSize = null) {
   const cssBaseSize = parseFloat(getComputedStyle(element).fontSize);
   const baseSize = Number.isFinite(preferredBaseSize) && preferredBaseSize > 0 ? preferredBaseSize : cssBaseSize;
   const minSize = 9;
+  const isTitle = element.matches("h2");
   const fits = (size) => {
-    element.style.fontSize = `${size}px`;
-    if (element.matches("h2")) {
+    element.style.fontSize = `${size.toFixed(2)}px`;
+    if (isTitle) {
       measureContext.font = getComputedStyle(element).font;
       return measureContext.measureText(element.textContent).width <= element.clientWidth;
     }
     return element.scrollHeight <= element.clientHeight + 1 && element.scrollWidth <= element.clientWidth + 1;
   };
 
-  let size = baseSize;
-  while (size > minSize && !fits(size)) size = Math.max(minSize, size - 0.5);
-  fits(size);
+  if (fits(baseSize)) return;
+  let low = minSize;
+  let high = baseSize;
+  for (let attempt = 0; attempt < 7 && high - low > 0.1; attempt += 1) {
+    const middle = (low + high) / 2;
+    if (fits(middle)) low = middle;
+    else high = middle;
+  }
+  fits(low);
 }
 
 function fitArchiveNote(card) {
@@ -230,6 +237,7 @@ function renderNote(note, index, total) {
   const image = document.createElement("img");
   image.src = `/media/${paper.file}`;
   image.alt = paper.alt;
+  image.decoding = "async";
 
   const copy = document.createElement("div");
   copy.className = "archive-note-copy";
@@ -249,7 +257,6 @@ function renderNote(note, index, total) {
 
   container.append(card);
   noteCards.push(card);
-  image.addEventListener("load", queueArchiveFit);
 }
 
 async function loadNotes() {
