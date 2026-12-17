@@ -80,6 +80,11 @@ function appendFormattedContent(source, target) {
   }
 
   const canonicalTag = tag === "b" ? "strong" : tag === "i" ? "em" : tag === "p" ? "div" : tag;
+  let parent = target;
+  if (canonicalTag === "li" && target.tagName !== "UL" && target.tagName !== "OL") {
+    parent = document.createElement("ul");
+    target.append(parent);
+  }
   const element = document.createElement(canonicalTag);
   if (canonicalTag === "div" || canonicalTag === "li") {
     const align = ["left", "center", "right"].includes(source.dataset.align) ? source.dataset.align : "left";
@@ -89,7 +94,7 @@ function appendFormattedContent(source, target) {
     const bullet = ["bullet", "arrow", "check"].includes(source.dataset.bullet) ? source.dataset.bullet : "bullet";
     element.dataset.bullet = bullet;
   }
-  target.append(element);
+  parent.append(element);
   for (const child of source.childNodes) appendFormattedContent(child, element);
 }
 
@@ -194,7 +199,6 @@ viewToggle.addEventListener("click", () => {
   const isGrid = container.classList.toggle("is-grid");
   viewToggle.setAttribute("aria-pressed", String(isGrid));
   viewToggle.textContent = isGrid ? "PILE VIEW" : "EXPLODE VIEW";
-  viewToggle.setAttribute("aria-label", isGrid ? "Show notes as a pile" : "Explode notes into a staggered grid view");
   noteCards.forEach((card) => { card.style.zIndex = ""; });
   queuePileLayout();
 });
@@ -208,8 +212,6 @@ function renderNote(note, index, total) {
   card.dataset.tool = ["pencil", "pen", "marker"].includes(note.tool) ? note.tool : "pen";
   card.setAttribute("role", "button");
   card.tabIndex = 0;
-  const accessibleText = (note.title || note.body || "Untitled list").replace(/\s+/g, " ").slice(0, 100);
-  card.setAttribute("aria-label", `Open archived note: ${accessibleText}`);
   card.addEventListener("click", () => openNote(card));
   card.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
