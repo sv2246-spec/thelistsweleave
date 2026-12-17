@@ -140,7 +140,7 @@ function layoutNotePile() {
 
   const count = noteCards.length;
   const countScale = Math.min(1, Math.sqrt(25 / count));
-  const baseWidth = Math.max(48, Math.min(116, width * 0.115 * countScale));
+  const baseWidth = 1.1 * Math.max(48, Math.min(116, width * 0.115 * countScale));
   const radiusX = Math.min(Math.max(0, (width - baseWidth * 1.4) / 2), baseWidth * Math.sqrt(count) * 0.45);
   const radiusY = baseWidth * Math.sqrt(count) * 0.3;
   const height = Math.ceil(radiusY * 2 + baseWidth * 1.4 + 40);

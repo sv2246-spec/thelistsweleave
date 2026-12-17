@@ -83,7 +83,7 @@ a { color: inherit; }
 .note-tool { width: auto; height: min(60vh, 648px); object-fit: contain; }
 .archive-main { padding: 1.5rem var(--page-gutter) 4rem; }
 .archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 2rem clamp(1rem, 3vw, 3rem); }
-#community-notes { position: relative; width: min(100%, 1120px); min-height: 220px; margin-inline: auto; }
+#community-notes { position: relative; width: min(100%, 1232px); min-height: 220px; margin-inline: auto; }
 #community-notes .archive-note { position: absolute; left: var(--pile-x); top: var(--pile-y); width: var(--card-width); z-index: var(--pile-layer); transform: translate(-50%, -50%) rotate(var(--note-tilt)); transform-origin: center; cursor: zoom-in; transition: transform 160ms ease, filter 160ms ease; }
 #community-notes .archive-note:hover,
 #community-notes .archive-note:focus-visible { transform: translate(-50%, -50%) rotate(var(--note-tilt)) scale(1.1); filter: drop-shadow(0 5px 7px rgb(0 0 0 / .3)); }
