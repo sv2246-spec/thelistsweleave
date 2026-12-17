@@ -131,14 +131,18 @@ a { color: inherit; }
   .site-nav { width: 100%; justify-content: space-between; gap: .5rem; }
   .wordmark, .site-nav a { font-size: clamp(1.05rem, 5vw, 1.65rem); }
   .site-nav a { padding: .3rem .5rem; border-width: 2px; }
-  .contribute-main { grid-template-columns: 1fr; gap: 2rem; }
-  .editor-controls { grid-template-columns: 1fr 1fr; gap: .8rem; }
-  #choose-style, #choose-color { grid-column: 1 / -1; }
-  .formatting-controls { grid-column: 1 / -1; }
+  .contribute-main { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
+  .editor-controls { display: contents; }
+  #choose-style { order: 1; }
+  #choose-color { order: 2; }
+  .note-stage { order: 3; width: 100%; }
+  .formatting-controls { order: 4; }
   .outline-button { min-height: 66px; padding: .7rem 3.2rem .7rem .7rem; font-size: clamp(.9rem, 3.5vw, 1.2rem); }
   .format-button { min-height: 0; padding: 0; border-width: 2px; font-size: clamp(1.15rem, 5vw, 1.65rem); }
   .button-cursor { right: .7rem; }
-  .submit-button { grid-column: 1 / -1; }
+  .submit-button { order: 5; }
+  .editor-status { order: 6; }
+  .word-counter { order: 7; }
   .note-fields { gap: .5rem; }
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .archive-note { min-height: 0; }
