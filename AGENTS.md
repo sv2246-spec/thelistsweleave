@@ -1,62 +1,44 @@
-# Rules #
-- The server entry point is server.js in the repository root.
-- Static files (HTML, CSS, JavaScript, images) are in the public folder.
-- The front end uses plain HTML, CSS and JavaScript. No frameworks.
-- The server uses Node.js with Express.
-- Keys and passwords are read from environment variables and are never
-written in the code.
-- The .env file and the node_modules folder are never committed.
-- Each task ends with a commit and a push.
-- Never use git reset or force push.
-- The database connection string is read from process.env.DATABASE_URL.
-- All SQL queries are parameterized.
-- Passwords are hashed with bcrypt. Sessions are stored in the database, not in server memory.
-  
-# Web application Description
+# Repository Guide
 
-**Application name and a one-sentence description :** thelistsweleave
+## Application
 
-  Lists are like poems – constantly reflecting the human desire to accomplish, obtain, or understand something. This application seeks to anonymously collect the pieces of our lives that we jot down in our notes apps, sticky notes,and scrap pages, and create a sort of database of the human experience. 
+Thelistsweleave is an anonymous collection of personal lists presented as notes, poems, and scraps of writing. The front end is plain HTML, CSS, and JavaScript. Express serves the site and API; PostgreSQL stores submitted notes.
 
-**Group members:** Individual 
+### Pages and interactions
 
-**Intended users, and what they use currently:** Anyone who currently uses google keep, notes apps, or sticky notes to jot down their lists. 
+- `public/index.html` is the home page. It uses a full-screen editorial first screen with scroll-responsive wordmark/navigation, an introductory statement, **LEAVE YOURS HERE.**, and a notepad image that links to the contribution page. Both archive and contribute destinations are in the header navigation. Scrolling fades the first-screen copy and transitions the header into the page layout; animated transitions are suppressed with `prefers-reduced-motion`.
+- `public/contribute.html` is the note editor. Visitors cycle through five paper styles (Post-it, Notepad, Crumpled, Page, and Napkin) and three writing tools (Pencil, Pen, and Marker). The selected tool supplies the note text color and font. Visitors can enter an optional 80-character title and rich-text list, choose bullet, arrow, or check markers, and cycle selected text through left, center, and right alignment. The editor live-counts words, rejects empty submissions and text beyond 150 words or 3,000 characters, and automatically fits title and body text to the selected paper.
+- `public/archive.html` loads the newest 500 notes from PostgreSQL and renders each one's saved paper, tool, formatting, title, and fitted text sizes. Fine-pointer layouts begin with a deterministic, layered pile and offer **EXPLODE VIEW** / **PILE VIEW** toggles for a staggered 3/2/1-column grid. Coarse-pointer layouts begin directly in a spaced grid and hide the toggle. Cards support pointer and keyboard activation and open a native dialog for a larger readable view.
 
-This application is intended for any person with access to a computer or a phone, and who wants to submit a piece of themselves. Especially those people whose lives are organized through a collection of lists. 
+### Visual design
 
-**Application Description**
-Pages: "Home page" with web app title and link to "Archive" page, and clickable notepad; "CONTRIBUTE" which opens when notepad is clicked and houses customizable notes styles, fonts, colors, and a text input feature; "Explore" which houses notes submitted by users.
+- Keep the scrapbook/editorial look: white backgrounds, black text and outlines, paper textures, handwriting, redaction-style labels, and generous whitespace.
+- `public/styles.css` contains the shared header and home/contribution layouts plus contribution-specific styles; `public/archive.css` contains the archive card, grid/pile, dialog, and touch-layout styles. `public/home.js`, `contribute.js`, and `archive.js` implement each page's behavior.
+- Redaction 35 is used for editorial navigation and labels. Pencil is black with Patrick Hand; Pen is blue (`#176b86`) with Atkinson Hyperlegible; Marker is red (`#b5221e`) with Permanent Marker. The general CSS font stack uses Dotcom with Arial fallback.
+- Preserve responsive behavior, 320px minimum width, visible keyboard focus, descriptive image text, native dialog behavior, text-safe rich formatting, and `prefers-reduced-motion` support.
+- Update this guide when pages, features, visual direction, or typography change.
 
-**Design:** Scrapbook style using provided images in media folder, home page background color (#FFFFFF) with black text and box outlines. Heading, section and placeholder text font (Dotcom font). 
+## Implementation rules
 
-**Interactive features:**
-Clicking on notepad: Opens "Scribble" Page 
-Contribute Page: Contains a notepad and pencil. Next to the notepad the page hosts a "Choose style" and "Choose color" button. When "choose style" is clicked, users click through 5 notepad styles (sticky note, notepad, crumpled page, notebook page, paper napkin). When "choose color" is clicked, users cycle through 3 writing utensils (pencil, pen, and marker). Pencil corresponds to black text, pen corresponds to blue text, and marker corresponds to red text). Pencil uses Patrick Hand Google font. Pen uses Atkinson Hyperlegible google font. Marker uses Permanent Marker google font. 
+- Use plain HTML, CSS, and JavaScript. Do not add frameworks, build tools, or application dependencies without a clear need.
+- Use relative paths for local pages, stylesheets, scripts, and assets. External URLs are appropriate for intended destinations and the existing font service.
+- Use semantic HTML, one `<h1>` per page, descriptive image alt text, keyboard-accessible controls, and sufficient color contrast.
+- Keep changes focused and preserve existing interactions unless the requested work requires a change.
+- Do not treat contenteditable rich text as HTML to trust: validate and sanitize submissions on the server and render formatting through text-safe DOM operations.
+- Use `public/media/` for paper, utensil, and home illustration assets; preserve the existing filenames or update every stylesheet/script reference together.
+- Run page checks through the manual scenarios in `TESTING.md` after changing home, editor, or archive behavior.
 
-The notepad has an editable section "title", and below an editable section "Leave your list here". 
+## Server and data
 
-The "Explore" page piles submitted notes with their selected styles and lets visitors switch to a staggered grid. Newer notes layer above older notes in the pile; selecting a note opens a readable dialog that can be closed to choose another.
+- `server.js` is the Express entry point and Vercel handler. Static HTML, CSS, JavaScript, and images are in `public/`.
+- `DATABASE_URL` configures PostgreSQL. `PORT` is optional; the default is `3000`. `TRUST_PROXY_HOPS` is optional and should match the hosting proxy configuration. Use `PGSSLMODE=require` or the database provider's documented SSL settings when required.
+- The app creates the `notes` table and `created_at` index automatically. Database writes use parameterized queries. The API validates note styles and tools, title length, list length and word count, and fitted font sizes; submitted rich text is sanitized before storage.
+- `GET /api/notes` returns newest-first cards limited to 500. `POST /api/notes` accepts title, plain body, sanitized `bodyHtml`, style, tool, and optional submitted font sizes. Submission limits are held in process memory and reset when the server restarts.
+- Keep credentials in environment variables. Never commit `.env` files or `node_modules`.
 
-Submitted notes are stored in the web application database. Selected note style and color are kept. 
+## Git workflow
 
-**User Flow:**
-  Step 1: Choose note style and text color by clicking the buttons
-  Step 3: Type in your list (users can choose to add a title, or leave that section blank)
-  Step 4: Submit to the database
-  Step 5: Explore the database
-
-**Notes on Text** 
-  Text box should fit the shape of the note image 
-  Text size should shrink to fit within the box 
-  150 word limit per note, insert word counter into the text boxes
-  
-**Server routes:**
-When "Choose style" is selected, the user prompts the server to push out one of the 5 stored styles out to the user. When "choose color" is selected, the server pushes out the writing utensil style. The utensil style, color, and font are linked together. 
-  
-**Minimum version:**
-Deployed Vercel web application on a public URL with an interactive interface built on HTMP, CSS, and JavaScript alongside a server. 
-
-**Additional features, in priority order:**
-  UTF-8 encoding to store different alphabets in text boxes
-  
-Main technical risk and fallback plan: An issue that could happen with this website is the potential attraction of spam or harmful content due to the open submission form of the website. Should store an encrypted backup in a separate location in case the website goes down in order to not lose data. 
+- At the end of each task, commit relevant changes and push to `origin` on `main`.
+- Fetch and integrate newer remote commits before pushing; preserve remote work and local user changes.
+- Stage only files relevant to the task. Leave unrelated and untracked user files untouched.
+- Never use `git reset` or force push.

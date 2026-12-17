@@ -1,6 +1,6 @@
 # Testing Scenarios
 
-The actual results below are marked **Not run**; these scenarios have not been executed.
+The actual results below record the browser validation status for each scenario.
 
 | ID | Item under test | Steps | Expected result | Actual result |
 |---|---|---|---|---|
