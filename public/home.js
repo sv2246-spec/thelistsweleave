@@ -4,7 +4,6 @@ const hero = document.querySelector("#project-intro");
 const firstScreen = document.querySelector(".home-first-screen");
 const header = document.querySelector(".home-header");
 const navLinks = [...header.querySelectorAll(".home-nav a")];
-const delayedNavLinks = navLinks.filter((link) => !link.classList.contains("home-wordmark"));
 const invitation = document.querySelector(".home-invitation");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let fadeFrame = 0;
@@ -38,7 +37,7 @@ function updateHomeScroll() {
     const scrollAfterIntro = Math.max(0, window.scrollY - introBottom);
     const navOpacity = reduceMotion.matches ? 1 : Math.min(1, 0.65 + (scrollAfterIntro / 240) * 0.35);
     navLinks.forEach((link) => {
-      link.style.opacity = String(delayedNavLinks.includes(link) && !shouldStick ? 0 : shouldStick ? navOpacity : 0.65);
+      link.style.opacity = String(shouldStick ? navOpacity : 0.65);
     });
     hero.style.opacity = String(opacity);
     invitation.style.opacity = String(opacity);
