@@ -11,6 +11,7 @@ const papers = {
 const container = document.querySelector("#community-notes");
 const archiveStatus = document.querySelector("#archive-status");
 const archiveMain = document.querySelector(".archive-main");
+const viewToggle = document.querySelector("#archive-view-toggle");
 const noteDialog = document.querySelector("#note-dialog");
 const selectedNote = document.querySelector("#selected-note");
 const closeNoteButton = document.querySelector("#close-note");
@@ -189,6 +190,15 @@ noteDialog.addEventListener("click", (event) => {
 });
 noteDialog.addEventListener("close", () => selectedNote.replaceChildren());
 
+viewToggle.addEventListener("click", () => {
+  const isGrid = container.classList.toggle("is-grid");
+  viewToggle.setAttribute("aria-pressed", String(isGrid));
+  viewToggle.textContent = isGrid ? "PILE NOTES" : "STAGGERED GRID";
+  viewToggle.setAttribute("aria-label", isGrid ? "Show notes as a pile" : "Show notes as a staggered grid");
+  noteCards.forEach((card) => { card.style.zIndex = ""; });
+  queuePileLayout();
+});
+
 function renderNote(note, index, total) {
   const styleId = Object.hasOwn(papers, note.style) ? note.style : "notepad";
   const paper = papers[styleId];
@@ -207,10 +217,13 @@ function renderNote(note, index, total) {
       openNote(card);
     }
   });
-  card.addEventListener("pointerenter", () => { card.style.zIndex = String(total + 1); });
-  card.addEventListener("pointerleave", () => { card.style.zIndex = String(total - index); });
-  card.addEventListener("focus", () => { card.style.zIndex = String(total + 1); });
-  card.addEventListener("blur", () => { card.style.zIndex = String(total - index); });
+  const updateLayer = (active) => {
+    card.style.zIndex = active ? String(container.classList.contains("is-grid") ? 2 : total + 1) : "";
+  };
+  card.addEventListener("pointerenter", () => updateLayer(true));
+  card.addEventListener("pointerleave", () => updateLayer(false));
+  card.addEventListener("focus", () => updateLayer(true));
+  card.addEventListener("blur", () => updateLayer(false));
 
   const image = document.createElement("img");
   image.src = `/media/${paper.file}`;
@@ -248,10 +261,12 @@ async function loadNotes() {
     container.replaceChildren();
     if (!notes.length) {
       container.style.height = "";
+      viewToggle.disabled = true;
       archiveStatus.textContent = "No lists have been left yet. Be the first to contribute.";
       return;
     }
 
+    viewToggle.disabled = false;
     archiveNotes = notes;
     noteCards = [];
     notes.forEach((note, index) => renderNote(note, index, notes.length));
