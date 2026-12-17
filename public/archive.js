@@ -193,8 +193,8 @@ noteDialog.addEventListener("close", () => selectedNote.replaceChildren());
 viewToggle.addEventListener("click", () => {
   const isGrid = container.classList.toggle("is-grid");
   viewToggle.setAttribute("aria-pressed", String(isGrid));
-  viewToggle.textContent = isGrid ? "PILE NOTES" : "STAGGERED GRID";
-  viewToggle.setAttribute("aria-label", isGrid ? "Show notes as a pile" : "Show notes as a staggered grid");
+  viewToggle.textContent = isGrid ? "PILE VIEW" : "EXPLODE VIEW";
+  viewToggle.setAttribute("aria-label", isGrid ? "Show notes as a pile" : "Explode notes into a staggered grid view");
   noteCards.forEach((card) => { card.style.zIndex = ""; });
   queuePileLayout();
 });
