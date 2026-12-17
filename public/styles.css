@@ -144,6 +144,7 @@ a { color: inherit; }
   .editor-status { order: 6; }
   .word-counter { order: 7; }
   .note-fields { gap: .5rem; }
+  .note-tool { display: none; }
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .archive-note { min-height: 0; }
   .archive-note-expanded .archive-note-copy { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
