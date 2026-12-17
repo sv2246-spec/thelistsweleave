@@ -4,7 +4,7 @@ The actual results below record the browser validation status for each scenario.
 
 | ID | Item under test | Steps | Expected result | Actual result |
 |---|---|---|---|---|
-| TC-01 | Responsive navigation across pages | Open `/`, `/archive.html`, and `/contribute.html` on desktop, then repeat at phone widths. | All three navigation links remain visible and evenly distributed across the desktop header; on phones, they stagger down the page, aligned left, center, and right, without horizontal overflow. | Pass |
+| TC-01 | Responsive home layout and navigation | Open `/`, `/archive.html`, and `/contribute.html` on desktop, then repeat at phone widths. | All three navigation links remain visible and evenly distributed across the desktop header; on phones, they stagger down the page, aligned left, center, and right, without horizontal overflow. Home introduction text is left-aligned on phones. | Pass |
 | TC-02 | Home navigation to Archive | Open `/` and select **ARCHIVE.** | The archive page opens. | Pass |
 | TC-03 | Home navigation to Contribute | Open `/`; select **CONTRIBUTE.**, then repeat using **LEAVE YOURS HERE.** and the notepad image. | Each link opens the contribution page. | Pass |
 | TC-04 | Home scroll and motion behavior | Scroll past the introduction and back to the top. Repeat with reduced motion enabled. | The header transitions as the page scrolls. With reduced motion enabled, animated transitions are suppressed. | Pass |
